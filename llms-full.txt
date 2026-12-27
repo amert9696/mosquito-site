@@ -59,6 +59,12 @@ Each night is one room and one goal: drink enough blood to open the window, then
 
 Read the full guide to controls and scoring (/how-to-play/)
 
+### How do I survive the first night in Mosquito Game?
+
+Find the window before you land. For your first bite, let go early and watch which way the hand moves. On the next bite, aim for gold. Once the window opens, fly straight out. One extra bite can cost you the night.
+
+Compare mosquito speed and noise (/species/)
+
 ### What does it look like?
 
 These are untouched frames from the game: no concept art, no mock-ups.
