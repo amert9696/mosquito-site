@@ -57,7 +57,7 @@ FOOT = {
     "footer_more": ["guide", *ARTICLES, "press"],
 }
 # the picture at the head of an inner page; the sentence under it is the page's h1
-HEAD_ART = {"gallery": "scene-bite", "how-to-play": "scene-tent", "features": "scene-pool", "modes": "scene-rackets",
+HEAD_ART = {"how-to-play": "scene-tent", "features": "scene-pool", "modes": "scene-rackets",
             "species": "scene-eye", "guide": "scene-bite", "guide-how-mosquitoes-find-you": "scene-eye",
             "guide-why-mosquito-bites-itch": "scene-vein", "guide-games-where-you-play-as-an-insect": "scene-suit", "press": "scene-tent"}
 LEGAL = {"privacy": "privacy.html", "terms": "terms.html"}
@@ -278,7 +278,7 @@ class Site:
             key, cls, alt = m.group(1).split("|")
             images.append((key, strip_tags(alt)))
             words = m.group(2).strip()
-            inner = self.art(key, alt, "66vw" if "aside" in cls.split() else "100vw") + (f'<div class="say">{words}</div>' if words else "")
+            inner = self.art(key, alt, "66vw" if "aside" in cls.split() else "100vw", eager="first" in cls.split()) + (f'<div class="say">{words}</div>' if words else "")
             if "dive" in cls.split():
                 inner = f'<div class="stick">{inner}</div>'
             return f'<section class="scene {cls}" id="{key.split("-", 1)[1]}">{inner}</section>'
@@ -509,8 +509,10 @@ class Site:
             main = (f'<main id="main" class="home"><div class="hero">{head_html}</div>{rest}</main>')
 
         if key == "gallery":
-            main = (f'<main id="main" class="gallery"><div class="page-head">{head_html}</div>{rest}'
-                    f'<div class="wrap">{crumbs}</div></main>')
+            # the pictures come first: the page's name stands on the first one
+            if ui.get("lang_notice"):
+                body = re.sub(r'(<p class="lede">.*?</p>)', lambda m: f'{m.group(1)}\n<p class="lang-notice">{esc(ui["lang_notice"])}</p>', body, count=1, flags=re.S)
+            main = f'<main id="main" class="gallery"><h1>{esc(meta["h1"])}</h1>{body}<div class="wrap">{crumbs}</div></main>'
 
         # hreflang cluster
         alternates = [(LANGS[c][0], self.abs(c, key)) for c in LANGS if c in self.pages]
@@ -585,6 +587,9 @@ class Site:
         preload = ""
         if key == "home" and hero:
             preload = self.slide_preload(re.search(r"\[\[slides\]\]\n([^|]+)", raw).group(1))
+
+        if key == "gallery":
+            preload = self.slide_preload(re.search(r"\[\[scene ([^|]+)", raw).group(1))
 
         if lang != "en":
             # Cinzel applies the page language's casing rules (Turkish i -> İ); keep the English brand name English.

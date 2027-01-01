@@ -120,7 +120,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .show-keys button:hover{color:var(--ember)}
 
 .case-more{margin:8px 0 0;padding:0 var(--edge)}
-.case>h2:has(+.case-note),.workshop>h2{padding-bottom:16px}
+.case>h2:has(+.case-note){padding-bottom:16px}
 .case-note{padding:0 var(--edge) 28px;margin:0;max-width:36em}
 
 /* reading part, and the inner pages */
@@ -222,10 +222,12 @@ thead th{border:0;font-size:.875rem;padding-top:0;vertical-align:bottom}
 
 /* gallery page */
 main.gallery .case{padding:72px 0 24px}
-.workshop{padding-top:72px}
-.workshop>h2{font-size:calc(var(--k)*clamp(4.25rem,20vw,7rem));padding:0 var(--edge) 20px}
+main.gallery>h1{position:absolute;z-index:3;top:72px;left:var(--edge);font-size:calc(var(--k)*3rem)}
+main.gallery>.lede,main.gallery>.lang-notice{max-width:36em;margin:0;padding:72px var(--edge) 0}
+main.gallery>.lang-notice{padding-top:16px}
+.piece{height:100svh;min-height:560px}
 .piece .say{top:auto;bottom:28px}
-.piece h3{font-size:calc(var(--k)*clamp(4rem,19vw,7rem))}
+.piece h2{font-size:calc(var(--k)*clamp(4rem,19vw,7rem))}
 .piece .say p{max-width:24em;font-size:.9375rem;line-height:1.45}
 main.gallery>.cta{padding:48px var(--edge)}
 main.gallery>.wrap{padding-bottom:72px}
@@ -324,11 +326,12 @@ main.gallery>.wrap{padding-bottom:72px}
   .nf .wrap{max-width:none}
   main.gallery .case{padding:136px 0 24px}
   .case-note{font-size:1.25rem;line-height:1.5;padding-bottom:44px}
-  .workshop{padding-top:136px}
-  .workshop>h2{font-size:calc(var(--k)*clamp(7rem,12vw,13rem))}
+  main.gallery>h1{top:112px;font-size:calc(var(--k)*4.5rem)}
+  main.gallery>.lede{padding-top:136px;max-width:40em}
+  .scene.piece{max-height:none}
   .piece img{object-position:100% 50%}
   .piece .say{top:50%;bottom:auto;transform:translateY(-50%);right:auto;width:42%}
-  .piece h3{font-size:calc(var(--k)*clamp(7rem,12vw,13rem));line-height:.82}
+  .piece h2{font-size:calc(var(--k)*clamp(7rem,11vw,12rem));line-height:.82}
   .piece .say p{font-size:1.125rem}
   .foot-grid{grid-template-columns:repeat(4,1fr)}
 }
