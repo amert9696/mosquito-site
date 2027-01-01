@@ -97,3 +97,15 @@
   }
   document.readyState === 'complete' ? start() : addEventListener('load', start);
 })();
+
+// Show case: two buttons move it by one insect. Everything else (swipe, wheel, arrow keys) is the browser's own scrolling.
+(() => {
+  for (const show of document.querySelectorAll('.show')) {
+    const rail = show.querySelector('.rail'), keys = show.querySelector('.show-keys');
+    const step = way => rail.scrollBy({left: way * (rail.children[1].offsetLeft - rail.children[0].offsetLeft),
+      behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
+    keys.querySelector('.prev').addEventListener('click', () => step(-1));
+    keys.querySelector('.next').addEventListener('click', () => step(1));
+    keys.hidden = false;
+  }
+})();

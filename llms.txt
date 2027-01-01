@@ -1,6 +1,6 @@
 # Mosquito Simulator: Bite & Run
 
-> Play as a mosquito across 20 nights. Land on a sleeper, time a golden bite and dodge the slap. Find the open window before dawn, or play online as three mosquitoes against one human.
+> A free mosquito game for iPhone. Drink, dodge the slap, be out of the window before dawn.
 
 Game information, 28 December 2026:
 - Platform: iPhone, iOS 15.0 or later. Android: limited to Google Play closed testing.
@@ -20,6 +20,7 @@ Game information, 28 December 2026:
 - [Features: 20 Rooms, Real Species, Online 1 vs 3](https://mosquitosim.com/features/): Everything in Mosquito Simulator: Bite & Run: 20 realistic rooms, 2 boss nights, breath plumes, Slap Time, live buzz music, 10 species, gear and the Night Pass.
 - [Game Modes: Story, Daily, Weekly, Endless, Online](https://mosquitosim.com/modes/): How the five modes of Mosquito Simulator: Bite & Run work: the 20-night story, Daily Night, Game of the Week, the endless Sleepless Night and Online 1 vs 3.
 - [The 10 Mosquito Species: Real Traits & Game Bonuses](https://mosquitosim.com/species/): Culex, Aedes aegypti, Anopheles, Asian tiger, gallinipper, Culiseta, Wyeomyia, Deinocerites, Sabethes and Toxorhynchites: real biology and in-game bonuses.
+- [Mosquito Gallery: Species, Skins and Wings Up Close](https://mosquitosim.com/gallery/): Every mosquito of Mosquito Simulator: Bite & Run in large pictures: real species, skins, the nine new looks and wings. Each one says if it is in the game yet.
 - [Mosquito Facts & Guides, With Sources](https://mosquitosim.com/guide/): Short, sourced guides about real mosquitoes: how they find people, why bites itch, and games where you play as an insect. From the makers of Mosquito Simulator.
 - [How Mosquitoes Find You: CO₂, Heat and Scent](https://mosquitosim.com/guide/how-mosquitoes-find-you/): Mosquitoes stack cues: exhaled CO₂ first, then dark shapes, body heat and skin odour. What four studies found, and how the game turns it into play.
 - [Why Do Mosquito Bites Itch? The Saliva Explained](https://mosquitosim.com/guide/why-mosquito-bites-itch/): Bites itch because your immune system reacts to the saliva a female mosquito injects. What is in it, why only females bite, and what helps.

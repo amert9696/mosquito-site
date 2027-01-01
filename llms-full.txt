@@ -10,34 +10,106 @@
 - App Store: https://apps.apple.com/app/id6827985347
 - Support: https://mosquitosim.com/support/ · Privacy: https://mosquitosim.com/privacy.html · Terms: https://mosquitosim.com/terms.html
 
-## Mosquito Simulator: Bite & Run
+## You’re the mosquito
 URL: https://mosquitosim.com/
 
-Rebuilt from scratch.Coming soon.
+A free mosquito game for iPhone. Drink, dodge the slap, be out of the window before dawn.
 
-Play as a mosquito across 20 nights. Land on a sleeper, time a golden bite and dodge the slap. Find the open window before dawn, or play online as three mosquitoes against one human.
+Rebuilt from scratch. New version coming soon.
 
 Download free on the App Store (https://apps.apple.com/app/id6827985347)Free · iPhone · iOS 15 or later · Android · Closed testing
 
-The button gets you the version that is out today. The update will be free, and you keep your progress.
+The pictures are from the version on its way. The button gets you today’s; the update is free and your progress stays.
+
+### It’s a long walk to the elbow
+
+### Dinner is downstairs
+
+### There’s always the other hand
+
+### Who are you tonight?
+
+- 
+#### Culex
+The house mosquito. It finds your ear at 3 a.m. In the game.
+
+- 
+#### Gallinipper
+A giant with shaggy legs. Survives one slap. In the game.
+
+- 
+#### Vampire
+Dressed for dinner. Comes with the new version.
+
+- 
+#### Jade
+Green from head to tail. In the game.
+
+- 
+#### Gilded Wings
+Gold with fine veins. In the game.
+
+- 
+#### Galaxy
+Violet and blue, like a clear night. Comes with the new version.
+
+- 
+#### Firefly
+Leaves a small light on behind it. Still on the workbench.
+
+- 
+#### Crimson Wings
+Bright red, and a little faster. In the game.
+
+- 
+#### Ghost Glass
+Pale as candle wax. In the game.
+
+PreviousNext
+
+All the mosquitoes (/gallery/)
+
+### One of them is still awake
+
+### He bought two rackets
+
+In case he drops one.
+
+### They sent a man
+
+### Some nights are at noon
+
+### Twenty nights, twenty addresses
 
 ### The new version
 
-We cleared out the old rooms and built the game again. Here is what is coming:
+We made the game again. All twenty rooms are new, and so are the people in them; there is a twenty-first night as well. Flying is easier: hold your thumb a little crooked and you still go straight. Every night opens with a short film, and your own mosquito plays the lead. Online you meet real players. If nobody is around, the game asks before it starts a match with bots.
 
-- Every night is new. All 20 rooms were rebuilt, along with the people in them. There is a 21st night too.
+The update is free. Your stars, your Blood and the nights you have unlocked come with you.
 
-- Flying is easier. Hold your thumb a little crooked and you still go straight. The camera stays calm around furniture.
+### What do you do in a night?
 
-- Each night opens with a short film. Your own mosquito plays the lead, in the look you picked.
+The window is shut and your belly is empty. Drink enough to open it, then leave before dawn. It takes a few minutes.
 
-- Online, you meet real players. If nobody is around, the game asks before it gives you bots.
+Hold a finger down to fly and drag to steer. A sleeper’s breath leaves a warm trail; follow it and you find skin. Land, hold BITE and let go when the ring turns gold. Wait for red and the hand comes. A full belly is heavy, so the way back takes longer than the way in.
 
-- Your progress stays. The update is free. Your stars, your Blood and your unlocked nights come along.
+Controls and scoring (/how-to-play/)
+
+### How do I survive the first night in Mosquito Game?
+
+Find the window before you land. Let go early on the first bite and watch where the hand comes from. Aim for gold on the second. When the window opens, fly straight out; one more sip can cost you the night.
+
+Compare the speed and buzz of each species (/species/)
+
+### What makes it different from other mosquito games?
+
+In most of them you hit the mosquito, or play short arcade rounds. Here you are the one being hit, and it is a stealth game. People breathe out warm trails you can see, the way real mosquitoes follow CO₂. When a hand comes down, time slows; slip away at the last moment and the game keeps the clip. There is no music track either: what you hear is your own buzz, and it darkens as the room notices you.
+
+There are ten species, all real. How each one plays comes from how it lives.
+
+All features (/features/), the five game modes (/modes/), the ten species (/species/)
 
 ### Key facts
-
-Mosquito Simulator · iOS 1.1.1 · 2026-12-28
 
 | Platform | iPhone, iOS 15.0 or later |
 
@@ -63,53 +135,13 @@ Mosquito Simulator · iOS 1.1.1 · 2026-12-28
 
 | Download size | About 408 MB |
 
-### What do you do in a night?
+Mosquito Simulator: Bite & Run is a free iPhone game in which you play as a mosquito. iOS 1.1.1 · 28 December 2026
 
-Each night is one room and one goal: drink enough blood to open the window, then get out before dawn. A typical night takes a few minutes.
+### Real mosquitoes
 
-- Sneak in. Hold to fly, drag to steer. Stay out of the light and away from open eyes.
+- How they find you: CO₂, heat and scent (/guide/how-mosquitoes-find-you/)
 
-- Find skin. Ride the warm plume of a sleeper's breath: it leads you to skin and fills you faster.
-
-- Bite. Hold the BITE button and let go just before the ring turns red. Let go when it glows gold for a perfect bite.
-
-- Escape. A full belly makes you heavy and slow. Dodge the slap, then fly out of the open window.
-
-Read the full guide to controls and scoring (/how-to-play/)
-
-### How do I survive the first night in Mosquito Game?
-
-Find the window before you land. For your first bite, let go early and watch which way the hand moves. On the next bite, aim for gold. Once the window opens, fly straight out. One extra bite can cost you the night.
-
-Compare mosquito speed and noise (/species/)
-
-### What does it look like?
-
-Three more rooms from the new version, as they look in the game.
-
-### What makes it different from other mosquito games?
-
-Many mosquito games on phones are short arcade loops. This one is a stealth game built around five systems that shape every night:
-
-- Breath plumes: sleepers breathe out visible warm trails. Fly inside one and you lock onto their scent, just as real mosquitoes follow exhaled CO₂.
-
-- Blood weight: every sip makes you heavier and slower, so the trip back to the window gets harder.
-
-- Slap Time: when a hand comes down, time slows. Dash clear at the last moment and the game saves the clip for you.
-
-- Live buzz music: there is no music track. A synth plays your flight and darkens when the room starts to notice you.
-
-- Real species: ten real mosquitoes, from the house mosquito to the elephant mosquito, each with a bonus based on its biology.
-
-See all features (/features/) · Compare the five game modes (/modes/) · Meet the 10 species (/species/)
-
-### Curious about real mosquitoes?
-
-The game borrows from real science. Our guide explains it, with sources:
-
-- How mosquitoes find you: CO₂, heat and scent (/guide/how-mosquitoes-find-you/)
-
-- Why mosquito bites itch (/guide/why-mosquito-bites-itch/)
+- Why does a bite itch? (/guide/why-mosquito-bites-itch/)
 
 - Games where you play as an insect (/guide/games-where-you-play-as-an-insect/)
 
@@ -117,23 +149,19 @@ The game borrows from real science. Our guide explains it, with sources:
 
 Email: info@alimertgulec.com (mailto:info@alimertgulec.com?subject=Mosquito%20support). We answer within 2 business days. Please include your device model and, for purchases, the date of the purchase.
 
-#### Purchases did not arrive
+Purchases did not arriveOpen Settings in the game and tap Restore purchases. Non-consumable items, No Ads and the Mosquito Club come back on any device signed in to the same Apple Account. Blood packs and other consumables cannot be restored.
 
-Open Settings in the game and tap Restore purchases. Non-consumable items, No Ads and the Mosquito Club come back on any device signed in to the same Apple Account. Blood packs and other consumables cannot be restored.
+Cancel the Mosquito ClubiPhone Settings → your name → Subscriptions → Mosquito. Cancel at least 24 hours before the renewal date.
 
-#### Cancel the Mosquito Club
+RefundsRefunds are handled by Apple: reportaproblem.apple.com (https://reportaproblem.apple.com).
 
-iPhone Settings → your name → Subscriptions → Mosquito. Cancel at least 24 hours before the renewal date.
-
-#### Refunds
-
-Refunds are handled by Apple: reportaproblem.apple.com (https://reportaproblem.apple.com).
-
-#### Delete my data
-
-Email us from the address you want answered with the subject “Delete my data” and the Player ID shown in the game under Profile. We delete your cloud save and profile within 30 days.
+Delete my dataEmail us from the address you want answered with the subject “Delete my data” and the Player ID shown in the game under Profile. We delete your cloud save and profile within 30 days.
 
 All support answers (/support/) · FAQ (/faq/)
+
+### The window is open
+
+Download free on the App Store (https://apps.apple.com/app/id6827985347)Free · iPhone · iOS 15 or later · Android · Closed testing
 
 ## Play a Mosquito Game Online
 URL: https://mosquitosim.com/play/
@@ -497,6 +525,177 @@ In the game: we gave the gentle giant a vampire's job anyway: the biggest tank a
 - Fast, risky play: Aedes aegypti, the Asian tiger or Sabethes.
 
 Want the science behind the scent bonuses? Read how mosquitoes find people (/guide/how-mosquitoes-find-you/).
+
+Download free on the App Store (https://apps.apple.com/app/id6827985347)Free · iPhone · iOS 15 or later · Android · Closed testing
+
+## The collection
+URL: https://mosquitosim.com/gallery/
+
+These are the mosquitoes you can be in Mosquito Simulator: Bite & Run, photographed on the same arm in the same light. Every picture is the game’s own model. The line under each name says whether it is in the game today, comes with the new version or is still being made.
+
+### Seven of the ten species
+
+All ten are real. The crab-hole mosquito, the blue Sabethes and the elephant mosquito are waiting for their turn in front of the camera; until then they are on the species page (/species/).
+
+- 
+#### Culex
+The house mosquito. It finds your ear at 3 a.m. In the game.
+
+- 
+#### Aedes aegypti
+A silver lyre on the back, white rings on the legs. In the game.
+
+- 
+#### Asian Tiger
+One white stripe. Hunts by day. In the game.
+
+- 
+#### Anopheles
+Grey, speckled and very quiet. In the game.
+
+- 
+#### Culiseta
+Big, and does not mind the cold. In the game.
+
+- 
+#### Gallinipper
+A giant with shaggy legs. Survives one slap. In the game.
+
+- 
+#### Wyeomyia
+Tiny. You hardly hear it. In the game.
+
+PreviousNext
+
+### Nine new looks
+
+The whole body changes: colour, legs, sometimes the needle.
+
+- 
+#### Vampire
+Dressed for dinner. Comes with the new version.
+
+- 
+#### Cyber
+Metallic blue, paddles on the legs. Comes with the new version.
+
+- 
+#### Ghost
+Ice blue all over. Comes with the new version.
+
+- 
+#### Dragon
+A bent needle and legs like thorns. Comes with the new version.
+
+- 
+#### Ninja
+Black. That is the whole idea. Comes with the new version.
+
+- 
+#### Queen
+Magenta, and she knows it. Comes with the new version.
+
+- 
+#### Toxic
+Green with black bands. Do not lick. Comes with the new version.
+
+- 
+#### Galaxy
+Violet and blue, like a clear night. Comes with the new version.
+
+- 
+#### Skeleton
+Bone white on black. Comes with the new version.
+
+PreviousNext
+
+### Skins
+
+Same mosquito, other coat.
+
+- 
+#### Jade
+Green from head to tail. In the game.
+
+- 
+#### Ghost Glass
+Pale as candle wax. In the game.
+
+- 
+#### Ember
+Cooled charcoal, still a little warm. In the game.
+
+- 
+#### Midnight Velvet
+Brown so dark it is nearly black. In the game.
+
+- 
+#### Firefly
+Leaves a small light on behind it. Still on the workbench.
+
+PreviousNext
+
+### Wings
+
+Seen from above, because from the side nobody would notice.
+
+- 
+#### Crimson Wings
+Bright red, and a little faster. In the game.
+
+- 
+#### Gilded Wings
+Gold with fine veins. In the game.
+
+- 
+#### Frost Wings
+Blue-grey. They muffle the buzz. In the game.
+
+- 
+#### Aurora Wings
+Green like northern lights. In the game.
+
+- 
+#### Neon Wings
+Turquoise. Poor camouflage. In the game.
+
+- 
+#### Smoke Wings
+Dark, with a violet shimmer. In the game.
+
+- 
+#### Bat Wings
+Thin skin between long fingers. Still on the workbench.
+
+- 
+#### Owl Feathers
+Broad soft feathers with dark bars. Still on the workbench.
+
+- 
+#### Night Sky Wings
+Stars, deep inside the wing. Still on the workbench.
+
+- 
+#### Heartbeat Wings
+Red light runs through the veins. Still on the workbench.
+
+PreviousNext
+
+### In the workshop
+
+Three that do not exist as game models in this form yet. What you see is design artwork.
+
+#### Golden Seam
+
+Black porcelain, mended with gold. Design artwork. Still on the workbench.
+
+#### Lantern
+
+You can watch the blood rise. Design artwork. Still on the workbench.
+
+#### Crystal
+
+Hard to see when it holds still. Design artwork. Still on the workbench.
 
 Download free on the App Store (https://apps.apple.com/app/id6827985347)Free · iPhone · iOS 15 or later · Android · Closed testing
 
