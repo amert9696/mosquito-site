@@ -343,5 +343,140 @@
     "stem": "og-card"
    }
   ]
+ },
+ "new-hero": {
+  "src": "h_big.png + gold_bg.jpg",
+  "variants": [
+   {
+    "w": 1280,
+    "h": 587,
+    "stem": "new-hero-1280"
+   },
+   {
+    "w": 1920,
+    "h": 880,
+    "stem": "new-hero-1920"
+   }
+  ]
+ },
+ "new-hero-tall": {
+  "src": "gold_bg.jpg",
+  "variants": [
+   {
+    "w": 720,
+    "h": 473,
+    "stem": "new-hero-tall-720"
+   },
+   {
+    "w": 1080,
+    "h": 710,
+    "stem": "new-hero-tall-1080"
+   }
+  ]
+ },
+ "new-bite": {
+  "src": "bite_clean.jpg",
+  "variants": [
+   {
+    "w": 640,
+    "h": 360,
+    "stem": "new-bite-640"
+   },
+   {
+    "w": 1280,
+    "h": 720,
+    "stem": "new-bite-1280"
+   }
+  ]
+ },
+ "new-rackets": {
+  "src": "rack.jpg",
+  "variants": [
+   {
+    "w": 640,
+    "h": 360,
+    "stem": "new-rackets-640"
+   },
+   {
+    "w": 1280,
+    "h": 720,
+    "stem": "new-rackets-1280"
+   }
+  ]
+ },
+ "new-tent": {
+  "src": "tent.jpg",
+  "variants": [
+   {
+    "w": 640,
+    "h": 360,
+    "stem": "new-tent-640"
+   },
+   {
+    "w": 1280,
+    "h": 720,
+    "stem": "new-tent-1280"
+   }
+  ]
+ },
+ "new-exterminator": {
+  "src": "suit.jpg",
+  "variants": [
+   {
+    "w": 640,
+    "h": 360,
+    "stem": "new-exterminator-640"
+   },
+   {
+    "w": 1280,
+    "h": 720,
+    "stem": "new-exterminator-1280"
+   }
+  ]
+ },
+ "new-pool": {
+  "src": "rooms.jpg",
+  "variants": [
+   {
+    "w": 480,
+    "h": 600,
+    "stem": "new-pool-480"
+   },
+   {
+    "w": 800,
+    "h": 1000,
+    "stem": "new-pool-800"
+   }
+  ]
+ },
+ "new-metro": {
+  "src": "rooms.jpg",
+  "variants": [
+   {
+    "w": 480,
+    "h": 600,
+    "stem": "new-metro-480"
+   },
+   {
+    "w": 672,
+    "h": 840,
+    "stem": "new-metro-672"
+   }
+  ]
+ },
+ "new-meeting": {
+  "src": "rooms.jpg",
+  "variants": [
+   {
+    "w": 480,
+    "h": 600,
+    "stem": "new-meeting-480"
+   },
+   {
+    "w": 800,
+    "h": 1000,
+    "stem": "new-meeting-800"
+   }
+  ]
  }
 }

@@ -13,9 +13,27 @@
 ## Mosquito Simulator: Bite & Run
 URL: https://mosquitosim.com/
 
+Rebuilt from scratch.Coming soon.
+
 Play as a mosquito across 20 nights. Land on a sleeper, time a golden bite and dodge the slap. Find the open window before dawn, or play online as three mosquitoes against one human.
 
 Download free on the App Store (https://apps.apple.com/app/id6827985347)Free · iPhone · iOS 15 or later · Android · Closed testing
+
+The button gets you the version that is out today. The update will be free, and you keep your progress.
+
+### The new version
+
+We cleared out the old rooms and built the game again. Here is what is coming:
+
+- Every night is new. All 20 rooms were rebuilt, along with the people in them. There is a 21st night too.
+
+- Flying is easier. Hold your thumb a little crooked and you still go straight. The camera stays calm around furniture.
+
+- Each night opens with a short film. Your own mosquito plays the lead, in the look you picked.
+
+- Online, you meet real players. If nobody is around, the game asks before it gives you bots.
+
+- Your progress stays. The update is free. Your stars, your Blood and your unlocked nights come along.
 
 ### Key facts
 
@@ -67,7 +85,7 @@ Compare mosquito speed and noise (/species/)
 
 ### What does it look like?
 
-These are untouched frames from the game: no concept art, no mock-ups.
+Three more rooms from the new version, as they look in the game.
 
 ### What makes it different from other mosquito games?
 

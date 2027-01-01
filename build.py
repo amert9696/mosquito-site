@@ -65,6 +65,9 @@ MONTHS = {
     "fr": "janvier février mars avril mai juin juillet août septembre octobre novembre décembre".split(),
 }
 
+# the home hero shows a closer picture on phones
+TALL, WIDE = "(max-width: 999px)", "(min-width: 1000px)"
+
 GLOBE = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg>'
 PHONE = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M10.5 18.5h3"/></svg>'
 
@@ -171,6 +174,26 @@ class Site:
         cap = f"<figcaption>{caption}</figcaption>" if caption else ""
         return f'<figure class="{cls}">{self.picture(key, alt, sizes, eager=hero)}{cap}</figure>'
 
+    def banner(self, key, alt, caption):
+        """Full-width hero: [[banner:id|alt|caption]] uses image id on wide screens and id-tall on phones."""
+        def srcset(k, ext):
+            return ", ".join(f"{self.asset('img/' + x['stem'] + '.' + ext)} {x['w']}w" for x in self.img[k]["variants"])
+        rows = ""
+        for k, media in ((key + "-tall", TALL), (key, WIDE)):
+            v = self.img[k]["variants"][-1]
+            for ext in ("avif", "webp"):
+                rows += (f'<source media="{media}" type="image/{ext}" srcset="{srcset(k, ext)}" sizes="100vw" '
+                         f'width="{v["w"]}" height="{v["h"]}">')
+        v = self.img[key]["variants"][-1]
+        return (f'<figure class="hero-banner"><picture>{rows}<img src="{self.asset("img/" + v["stem"] + ".webp")}" width="{v["w"]}" '
+                f'height="{v["h"]}" alt="{esc(alt)}" fetchpriority="high"></picture><figcaption>{caption}</figcaption></figure>')
+
+    def banner_preload(self, key):
+        return "".join(
+            '<link rel="preload" as="image" type="image/avif" media="{}" imagesrcset="{}" imagesizes="100vw" fetchpriority="high">\n'.format(
+                media, ", ".join(f"{self.asset('img/' + x['stem'] + '.avif')} {x['w']}w" for x in self.img[k]["variants"]))
+            for k, media in ((key + "-tall", TALL), (key, WIDE)))
+
     def image_object(self, key, caption):
         v = self.img[key]["variants"][-1]
         url = self.asset_abs("img/" + v["stem"] + ".webp")
@@ -192,6 +215,12 @@ class Site:
             images.append((key, strip_tags(alt)))
             return self.figure(key, strip_tags(alt), cap, hero)
 
+        def banner(m):
+            key, alt, cap = m.group(1).split("|")
+            images.append((key, strip_tags(alt)))
+            return self.banner(key, strip_tags(alt), cap)
+
+        body = re.sub(r"\[\[banner:([^\]]+)\]\]", banner, body)
         body = re.sub(r"\[\[hero:([^\]]+)\]\]", lambda m: img(m, True), body)
         body = re.sub(r"\[\[img:([^\]]+)\]\]", img, body)
 
@@ -373,10 +402,10 @@ class Site:
         if key in ("home", "how-to-play", "modes"):
             link = f'<a class="play-link" href="{self.href(lang,"play")}">▶ {esc(ui["play_link"])}</a>'
             intro = intro.replace('<div class="cta">',link+'<div class="cta">',1) if '<div class="cta">' in intro else intro+link
-        hero = re.search(r'<figure class="hero-shot">.*?</figure>', intro, re.S)
+        hero = re.search(r'<figure class="hero-banner">.*?</figure>', intro, re.S)
         if key == "home" and hero:
             intro_wo = intro.replace(hero.group(0), "")
-            head_html = f'<div class="wrap hero-grid"><div><h1>{esc(meta["h1"])}</h1>{intro_wo}</div>{hero.group(0)}</div>'
+            head_html = f'{hero.group(0)}<div class="wrap hero-over"><div class="hero-text"><h1>{esc(meta["h1"])}</h1>{intro_wo}</div></div>'
         else:
             head_html = f'<div class="wrap"><h1>{esc(meta["h1"])}</h1>{intro}</div>'
 
@@ -468,11 +497,7 @@ class Site:
 
         preload = ""
         if key == "home" and hero:
-            hk = re.search(r"\[\[hero:([^|\]]+)", raw).group(1)
-            v = self.img[hk]["variants"]
-            srcset = ", ".join(f"{self.asset('img/' + x['stem'] + '.avif')} {x['w']}w" for x in v)
-            preload = (f'<link rel="preload" as="image" type="image/avif" imagesrcset="{srcset}" '
-                       f'imagesizes="(min-width: 900px) 560px, calc(100vw - 32px)" fetchpriority="high">\n')
+            preload = self.banner_preload(re.search(r"\[\[banner:([^|\]]+)", raw).group(1))
 
         if lang != "en":
             # Cinzel applies the page language's casing rules (Turkish i -> İ); keep the English brand name English.

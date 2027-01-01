@@ -17,6 +17,7 @@ src/content/<lang>/   ← page sources: en (master), tr, de, es, pt-br, fr, ja. 
 src/legal/            ← privacy.html, terms.html (English + Turkish summary; not translated on purpose)
 src/assets/           ← site.css, self-hosted fonts (Cinzel, Barlow; SIL OFL), processed images
 tools/images.py       ← turns picked in-game frames from ../mosquito-game into AVIF/WebP, OG card, favicons
+tools/images_new.py   ← home page pictures of the new version (hero, rooms); sources are kept outside the repo
 tools/check_translation.py  ← structure check of a translation against English
 tools/verify.py       ← link / hreflang / JSON-LD / HTML checks against a running local server
 tools/indexnow.py     ← pings IndexNow (needs a custom domain)
@@ -44,7 +45,8 @@ Always run the plain `python3 build.py` last before committing, so the committed
 
 - English is the master. Each page file has front matter (`title` 30–60 chars, `description` ≤ 155, `h1`, `nav`,
   `published`, `modified`) and an HTML fragment. Change `modified` only when the content really changes.
-- Placeholders: `[[url:species]]` localized link, `[[img:id|alt|caption]]`, `[[hero:…]]`, `[[species:id|alt]]`,
+- Placeholders: `[[url:species]]` localized link, `[[img:id|alt|caption]]`, `[[hero:…]]`, `[[banner:id|alt|caption]]`
+  (full-width home hero, uses `id` and `id-tall`), `[[species:id|alt]]`,
   `[[cta]]` App Store button, `[[email:Subject]]` contact link, `[[appstore]]`, `[[asset:img/file]]`.
 - After changing English, update the other six languages and run `python3 tools/check_translation.py <lang>`.
   The translations are native-style copy but have not had a human native review yet: get one for ja and pt-br first.
