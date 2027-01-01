@@ -6,7 +6,7 @@
   "home": "Ana sayfa",
   "cta": "App Store'dan ücretsiz indir",
   "cta_short": "Ücretsiz indir",
-  "cta_note": "Ücretsiz · iPhone · iOS 15 veya üzeri · Android henüz duyurulmadı",
+  "cta_note": "Ücretsiz · iPhone · iOS 15 veya üzeri · Android · Kapalı test",
   "brand_tagline": "Sivrisinek sen ol. Isır, savuş, şafaktan önce kaç.",
   "published": "Yayınlanma",
   "updated": "Güncelleme",
@@ -29,5 +29,6 @@
   "screenshot_label": "Oyun içi ekran görüntüsü",
   "toc": "Bu sayfada",
   "breadcrumb_label": "Sayfa yolu",
-  "lang_notice": ""
+  "lang_notice": "",
+  "play_link": "Sivrisinek oyununu dene"
 }

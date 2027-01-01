@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Submit every sitemap URL to IndexNow (Bing, Yandex, Seznam, Naver; feeds Copilot and part of ChatGPT search).
+"""Submit the sitemap URLs from the latest content release to IndexNow (Bing, Yandex, Seznam, Naver; feeds Copilot and part of ChatGPT search).
 
 Needs a custom domain: IndexNow requires the key file at the host root (https://example.com/<key>.txt).
 1. Put a random key (8-128 chars of a-z, A-Z, 0-9, -) in site.config.json "indexnow_key" and rebuild; build.py then
@@ -8,8 +8,8 @@ Needs a custom domain: IndexNow requires the key file at the host root (https://
 Run it again after real content changes (rulebook TEK-13). Never run it for unchanged pages.
 """
 import json
-import re
 import urllib.request
+import xml.etree.ElementTree as ET
 from pathlib import Path
 from urllib.parse import urlparse
 
@@ -22,7 +22,11 @@ base = cfg["base_url"]
 host = urlparse(base).netloc
 if urlparse(base).path not in ("", "/"):
     raise SystemExit("IndexNow needs the key file at the host root: switch to a custom domain first (see README).")
-urls = re.findall(r"<loc>(.*?)</loc>", (ROOT / "sitemap.xml").read_text())
+ns = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
+urls = [entry.findtext(ns+"loc") for entry in ET.parse(ROOT/"sitemap.xml").getroot()
+        if entry.findtext(ns+"lastmod") == cfg["site_updated"]]
+if not urls:
+    raise SystemExit("No modified URLs")
 body = json.dumps({"host": host, "key": key, "keyLocation": f"{base}{key}.txt", "urlList": urls}).encode()
 req = urllib.request.Request("https://api.indexnow.org/indexnow", data=body,
                              headers={"Content-Type": "application/json; charset=utf-8"})

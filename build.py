@@ -35,6 +35,7 @@ LANGS = {
 # page key (content file stem) -> slug under the language prefix
 PAGES = {
     "home": "",
+    "play": "play/",
     "how-to-play": "how-to-play/",
     "features": "features/",
     "modes": "modes/",
@@ -50,7 +51,7 @@ PAGES = {
 ARTICLES = ["guide-how-mosquitoes-find-you", "guide-why-mosquito-bites-itch", "guide-games-where-you-play-as-an-insect"]
 NAV = ["how-to-play", "features", "modes", "species", "guide", "faq", "support"]
 FOOT = {
-    "footer_game": ["home", "how-to-play", "features", "modes", "species"],
+    "footer_game": ["home", "play", "how-to-play", "features", "modes", "species"],
     "footer_help": ["faq", "support", "privacy", "terms"],
     "footer_more": ["guide", *ARTICLES, "press"],
 }
@@ -369,6 +370,9 @@ class Site:
                       f'<time datetime="{meta["published"]}">{fmt_date(meta["published"], lang)}</time> · {esc(ui["updated"])} '
                       f'<time datetime="{meta["modified"]}">{fmt_date(meta["modified"], lang)}</time></p>')
 
+        if key in ("home", "how-to-play", "modes"):
+            link = f'<a class="play-link" href="{self.href(lang,"play")}">▶ {esc(ui["play_link"])}</a>'
+            intro = intro.replace('<div class="cta">',link+'<div class="cta">',1) if '<div class="cta">' in intro else intro+link
         hero = re.search(r'<figure class="hero-shot">.*?</figure>', intro, re.S)
         if key == "home" and hero:
             intro_wo = intro.replace(hero.group(0), "")
@@ -477,6 +481,8 @@ class Site:
             main = re.sub(r"(<h[12][^>]*>)(.*?)(</h[12]>)", brand_en, main, flags=re.S)
         doc = (self.head(lang, key, meta, url, alternates, jsonld, preload, og_type="article" if page_type == "article" else "website")
                + "\n<body>\n" + self.header(lang, key) + "\n" + main + "\n" + self.footer(lang) + "\n</body>\n</html>\n")
+        if key == "play":
+            doc = doc.replace("</head>", f'<script defer src="{self.asset(self.js_name)}"></script>\n</head>')
         self.write(self.rel(lang, key) + ("index.html" if self.rel(lang, key).endswith("/") or self.rel(lang, key) == "" else ""), doc)
         self.sitemap.append((key, lang, meta["modified"]))
 
@@ -530,6 +536,9 @@ class Site:
         h = hashlib.sha256(css.encode()).hexdigest()[:10]
         self.css_name = f"site.{h}.css"
         self.write("assets/" + self.css_name, css)
+        js = (SRC / "assets" / "bite.js").read_text()
+        self.js_name = "bite." + hashlib.sha256(js.encode()).hexdigest()[:10] + ".js"
+        self.write("assets/" + self.js_name, js)
         for d in ("fonts", "img"):
             for f in sorted((SRC / "assets" / d).iterdir()):
                 if f.name == "manifest.json" or f.name.startswith("."):
@@ -581,20 +590,20 @@ class Site:
         en = self.pages["en"]
         g = cfg["game"]
         facts = [
-            f"- Platform: iPhone, {g['min_os']}. Android: not announced.",
-            f"- Price: free download with optional in-app purchases (Mosquito Club US$4.99/month or US$29.99/year; items US$0.99–19.99).",
-            f"- Released: {g['release_date']} (version {g['version']}). Developer and publisher: {cfg['developer_name']} (independent).",
+            f"- Platform: iPhone, {g['min_os']}. Android: limited to Google Play closed testing.",
+            f"- Price: free download with optional in-app purchases. See the App Store for local prices.",
+            f"- Released: {g['release_date']}. Current iOS version: {g['version']}. Developer and publisher: {cfg['developer_name']} (independent).",
             "- Story: 20 nights in 4 chapters (June–September) with 2 boss nights (Racket Uncle, Pest Control).",
             "- Modes: Story, Daily Night, Game of the Week, Sleepless Night (endless), Online 1 vs 3 (one human vs three mosquitoes; bots fill empty seats).",
             "- 10 playable real mosquito species: Culex, Aedes aegypti, Anopheles, Asian tiger (Aedes albopictus), gallinipper (Psorophora ciliata), Culiseta, Wyeomyia, Deinocerites, Sabethes cyaneus, Toxorhynchites.",
-            "- Game languages: English, Turkish, German, Spanish, French, Arabic. Age rating 9+. Download about 393 MB.",
+            "- Game languages: English, Turkish, German, Spanish, French, Arabic. Age rating 9+. Download about 408 MB.",
             f"- App Store: {cfg['app_store_url']}",
             f"- Support: {b}support/ · Privacy: {b}privacy.html · Terms: {b}terms.html",
         ]
         home_lede = strip_tags(re.search(r'<p class="lede">(.*?)</p>', en["home"][1], re.S).group(1))
         lines = ["# Mosquito Simulator: Bite & Run", "",
                  f"> {home_lede}", "",
-                 "Facts as of 24 November 2026:", *facts, "", "## Pages"]
+                 "Game information, 28 December 2026:", *facts, "", "## Pages"]
         for k in PAGES:
             lines.append(f"- [{en[k][0]['title']}]({self.abs('en', k)}): {en[k][0]['description']}")
         lines += ["", "## Other languages",
@@ -619,8 +628,8 @@ class Site:
             "  X-Frame-Options: DENY",
             "  Permissions-Policy: camera=(), microphone=(), geolocation=(), interest-cohort=()",
             "  Strict-Transport-Security: max-age=31536000; includeSubDomains",
-            "  Content-Security-Policy: default-src 'self'; img-src 'self' data:; style-src 'self'; font-src 'self'; script-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests",
-            "  Cache-Control: public, max-age=600, must-revalidate",
+            "  Content-Security-Policy: default-src 'self'; img-src 'self' data:; style-src 'self'; font-src 'self'; script-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests",
+            "  Cache-Control: public, no-transform, max-age=600, must-revalidate",
             f"{p}assets/site.*.css",
             "  Cache-Control: public, max-age=31536000, immutable",
             f"{p}assets/fonts/*",

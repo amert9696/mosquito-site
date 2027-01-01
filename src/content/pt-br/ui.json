@@ -6,7 +6,7 @@
   "home": "Início",
   "cta": "Baixe grátis na App Store",
   "cta_short": "Baixar grátis",
-  "cta_note": "Grátis · iPhone · iOS 15 ou posterior · Android ainda não anunciado",
+  "cta_note": "Grátis · iPhone · iOS 15 ou posterior · Android · Teste fechado",
   "brand_tagline": "Seja o mosquito. Pique, desvie e fuja antes do amanhecer.",
   "published": "Publicado em",
   "updated": "Atualizado em",
@@ -29,5 +29,6 @@
   "screenshot_label": "Captura de tela do jogo",
   "toc": "Nesta página",
   "breadcrumb_label": "Trilha de navegação",
-  "lang_notice": "O jogo ainda não tem versão em português: ele pode ser jogado em inglês, espanhol, francês, alemão, turco e árabe."
+  "lang_notice": "O jogo ainda não tem versão em português: ele pode ser jogado em inglês, espanhol, francês, alemão, turco e árabe.",
+  "play_link": "Testar a picada"
 }

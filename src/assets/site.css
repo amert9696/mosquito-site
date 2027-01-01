@@ -163,3 +163,15 @@ blockquote.copy{margin:0 0 1.2rem;padding:1rem 1.2rem;background:var(--paper);bo
 
 @media (prefers-reduced-motion:no-preference){a,.btn-store,.btn-head{transition:background-color .15s,color .15s,border-color .15s}}
 @media print{.site-header,.site-footer,.cta{display:none}body{background:#fff}.page-head{background:none;color:#000}.page-head h1,.page-head .lede{color:#000}}
+
+/* Browser timing challenge: keep the full game and the demo distinct. */
+a.play-link,.page-head a.play-link{color:#ffdb88;display:inline-flex;align-items:center;gap:.45rem;padding:.7rem 0;text-underline-offset:.25em;font-weight:700}
+.home .play-link{margin-right:1.2rem}
+.home .cta{margin-top:.5rem}
+.bite-lab{display:grid;justify-items:center;gap:1.6rem;padding:clamp(1.25rem,4vw,3rem);margin:1.5rem 0 0;border:1px solid #546989;border-radius:18px;background:linear-gradient(0deg,#0b1024ed,#0b102475),url(img/bedroom-night01-1280.webp) center 57%/cover;max-width:850px}
+.bite-lab output{font-weight:700;color:white;font-size:1.2rem;background:#09122acc;padding:.3rem 1rem;border-radius:.6rem}
+.bite-lab .meter{position:relative;height:1.6rem;width:96%;border-radius:1rem;background:linear-gradient(90deg,#509dbe 0 65%,#ffce60 65% 83%,#e14755 83%);box-shadow:0 0 0 5px #12162c,0 0 0 6px #ffffff40}
+.bite-lab i{position:absolute;top:-.44rem;height:2.48rem;width:.45rem;transform:translateX(-50%);background:white;box-shadow:0 0 0 2px #182141;border-radius:1rem}
+.bite-lab button{font:inherit;font-weight:800;color:#14182a;background:#ffd174;border:none;border-radius:2rem;min-width:min(15rem,95%);padding:.8rem 1.6rem;box-shadow:0 4px #ac611b;cursor:pointer;touch-action:manipulation}
+.bite-lab.perfect output{color:#ffe184}
+.bite-lab button:active{transform:translateY(2px)}

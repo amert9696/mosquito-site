@@ -6,7 +6,7 @@
   "home": "ホーム",
   "cta": "App Storeで無料ダウンロード",
   "cta_short": "無料で入手",
-  "cta_note": "無料 · iPhone · iOS 15以降 · Android版は未発表",
+  "cta_note": "無料 · iPhone · iOS 15以降 · Android · クローズドテスト",
   "brand_tagline": "蚊になろう。刺して、かわして、夜明け前に逃げ切れ。",
   "published": "公開日",
   "updated": "更新日",
@@ -29,5 +29,6 @@
   "screenshot_label": "ゲーム画面",
   "toc": "このページの内容",
   "breadcrumb_label": "パンくずリスト",
-  "lang_notice": "ゲーム本体はまだ日本語に対応していません（英語・スペイン語・フランス語・ドイツ語・トルコ語・アラビア語）。"
+  "lang_notice": "ゲーム本体はまだ日本語に対応していません（英語・スペイン語・フランス語・ドイツ語・トルコ語・アラビア語）。",
+  "play_link": "吸血に挑戦する"
 }

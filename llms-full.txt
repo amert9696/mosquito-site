@@ -1,29 +1,29 @@
 # Mosquito Simulator: Bite & Run: full site text (English)
 
-- Platform: iPhone, iOS 15.0 or later. Android: not announced.
-- Price: free download with optional in-app purchases (Mosquito Club US$4.99/month or US$29.99/year; items US$0.99–19.99).
-- Released: 2026-11-09 (version 1.0). Developer and publisher: Ali Mert Güleç (independent).
+- Platform: iPhone, iOS 15.0 or later. Android: limited to Google Play closed testing.
+- Price: free download with optional in-app purchases. See the App Store for local prices.
+- Released: 2026-11-09. Current iOS version: 1.1.1. Developer and publisher: Ali Mert Güleç (independent).
 - Story: 20 nights in 4 chapters (June–September) with 2 boss nights (Racket Uncle, Pest Control).
 - Modes: Story, Daily Night, Game of the Week, Sleepless Night (endless), Online 1 vs 3 (one human vs three mosquitoes; bots fill empty seats).
 - 10 playable real mosquito species: Culex, Aedes aegypti, Anopheles, Asian tiger (Aedes albopictus), gallinipper (Psorophora ciliata), Culiseta, Wyeomyia, Deinocerites, Sabethes cyaneus, Toxorhynchites.
-- Game languages: English, Turkish, German, Spanish, French, Arabic. Age rating 9+. Download about 393 MB.
+- Game languages: English, Turkish, German, Spanish, French, Arabic. Age rating 9+. Download about 408 MB.
 - App Store: https://apps.apple.com/app/id6827985347
 - Support: https://mosquitosim.com/support/ · Privacy: https://mosquitosim.com/privacy.html · Terms: https://mosquitosim.com/terms.html
 
 ## Mosquito Simulator: Bite & Run
 URL: https://mosquitosim.com/
 
-Mosquito Simulator: Bite & Run is a free iPhone game in which you play as a mosquito. You fly at insect scale through 20 realistic rooms, land on sleeping people, hold the bite for the golden moment, dodge slaps in slow motion and fly out of the window before dawn. It came out on the App Store on 9 November 2026.
+Play as a mosquito across 20 nights. Land on a sleeper, time a golden bite and dodge the slap. Find the open window before dawn, or play online as three mosquitoes against one human.
 
-Download free on the App Store (https://apps.apple.com/app/id6827985347)Free · iPhone · iOS 15 or later · Android not announced
+Download free on the App Store (https://apps.apple.com/app/id6827985347)Free · iPhone · iOS 15 or later · Android · Closed testing
 
 ### Key facts
 
-Everything you need to decide, in one table. Checked against the App Store listing on 24 November 2026.
+Mosquito Simulator · iOS 1.1.1 · 2026-12-28
 
 | Platform | iPhone, iOS 15.0 or later |
 
-| Android | Not announced yet |
+| Android | Closed testing |
 
 | Price | Free download, optional in-app purchases |
 
@@ -43,7 +43,7 @@ Everything you need to decide, in one table. Checked against the App Store listi
 
 | Game languages | English, Turkish, German, Spanish, French, Arabic |
 
-| Download size | About 393 MB |
+| Download size | About 408 MB |
 
 ### What do you do in a night?
 
@@ -97,7 +97,7 @@ The game borrows from real science. Our guide explains it, with sources:
 
 ### Support
 
-Email: alimertgulec38@gmail.com (mailto:alimertgulec38@gmail.com?subject=Mosquito%20support). We answer within 2 business days. Please include your device model and, for purchases, the date of the purchase.
+Email: info@alimertgulec.com (mailto:info@alimertgulec.com?subject=Mosquito%20support). We answer within 2 business days. Please include your device model and, for purchases, the date of the purchase.
 
 #### Purchases did not arrive
 
@@ -116,6 +116,25 @@ Refunds are handled by Apple: reportaproblem.apple.com (https://reportaproblem.a
 Email us from the address you want answered with the subject “Delete my data” and the Player ID shown in the game under Profile. We delete your cloud save and profile within 30 days.
 
 All support answers (/support/) · FAQ (/faq/)
+
+## Play a Mosquito Game Online
+URL: https://mosquitosim.com/play/
+
+Stop the marker in the gold zone. Each round gets faster. Use the button or the space bar. This three-round browser challenge is a timing exercise inspired by the game.
+
+Score 0 / 3
+
+Start
+Download free on the App Store ↗ (https://apps.apple.com/app/id6827985347)
+JavaScript · Be the mosquito. Bite, dodge, escape before dawn. (/how-to-play/)
+
+### What changes in the full game?
+
+In the first bedroom, spot the window before landing. On the metro, watch the second passenger as you approach. In the restaurant, keep a clear path between tables.
+
+How to play (/how-to-play/) · Species (/species/) · Game modes (/modes/)
+
+Download free on the App Store (https://apps.apple.com/app/id6827985347)Free · iPhone · iOS 15 or later · Android · Closed testing
 
 ## How to play Mosquito Simulator: Bite & Run
 URL: https://mosquitosim.com/how-to-play/
@@ -212,7 +231,7 @@ Each night has three stars, shown on the results card:
 
 Ready for more? See the Daily, Weekly, endless and online modes (/modes/) or pick a species that suits your style (/species/).
 
-Download free on the App Store (https://apps.apple.com/app/id6827985347)Free · iPhone · iOS 15 or later · Android not announced
+Download free on the App Store (https://apps.apple.com/app/id6827985347)Free · iPhone · iOS 15 or later · Android · Closed testing
 
 ## Features of Mosquito Simulator: Bite & Run
 URL: https://mosquitosim.com/features/
@@ -285,7 +304,7 @@ Yes. In Online 1 vs 3, one player is the human and three are mosquitoes. Open a 
 
 Settings include one-finger, two-thumb and classic controls, left-handed layout, reduced motion, a colour-blind thermal palette, gyro assist, haptics and separate music and sound volumes. The game is translated into English, Turkish, German, Spanish, French and Arabic.
 
-Download free on the App Store (https://apps.apple.com/app/id6827985347)Free · iPhone · iOS 15 or later · Android not announced
+Download free on the App Store (https://apps.apple.com/app/id6827985347)Free · iPhone · iOS 15 or later · Android · Closed testing
 
 ## Game modes in Mosquito Simulator: Bite & Run
 URL: https://mosquitosim.com/modes/
@@ -354,7 +373,7 @@ A match lasts three minutes. The three mosquitoes win by landing 7 bites before 
 
 New to the game? Start with how to play (/how-to-play/), then choose your species (/species/).
 
-Download free on the App Store (https://apps.apple.com/app/id6827985347)Free · iPhone · iOS 15 or later · Android not announced
+Download free on the App Store (https://apps.apple.com/app/id6827985347)Free · iPhone · iOS 15 or later · Android · Closed testing
 
 ## The 10 mosquito species you can play
 URL: https://mosquitosim.com/species/
@@ -461,7 +480,7 @@ In the game: we gave the gentle giant a vampire's job anyway: the biggest tank a
 
 Want the science behind the scent bonuses? Read how mosquitoes find people (/guide/how-mosquitoes-find-you/).
 
-Download free on the App Store (https://apps.apple.com/app/id6827985347)Free · iPhone · iOS 15 or later · Android not announced
+Download free on the App Store (https://apps.apple.com/app/id6827985347)Free · iPhone · iOS 15 or later · Android · Closed testing
 
 ## Mosquito facts and guides
 URL: https://mosquitosim.com/guide/
@@ -684,7 +703,7 @@ Yes. The Mosquito Gang (https://store.steampowered.com/app/2811100/) on Steam (S
 ## Frequently asked questions
 URL: https://mosquitosim.com/faq/
 
-Mosquito Simulator: Bite & Run is free on iPhone (iOS 15 or later), has optional in-app purchases, plays offline once a room is downloaded, and has no announced Android release date. The answers below were checked on 24 November 2026.
+Mosquito Simulator: Bite & Run · iOS 15+. Android access is limited to the Google Play closed test. You need an invited Google account. The browser challenge is open to everyone.
 
 ### Is Mosquito Simulator: Bite & Run free?
 
@@ -692,11 +711,11 @@ Yes. The download is free, and the whole story and all five modes can be played 
 
 ### Which devices does it run on?
 
-iPhone with iOS 15.0 or later. The game is built for iPhone and plays in landscape. The download is about 393 MB, and some rooms download the first time you play them.
+iPhone with iOS 15.0 or later. The game is built for iPhone and plays in landscape. The download is about 408 MB, and some rooms download the first time you play them.
 
 ### Is there an Android version?
 
-Not yet. An Android version is in development, but no release date has been announced. This page will be updated when there is one.
+Android access is limited to the Google Play closed test. You need an invited Google account. The browser challenge is open to everyone. Play the bite challenge (/play/)
 
 ### Can I play offline?
 
@@ -779,7 +798,7 @@ Mosquito Simulator: Bite & Run is a stealth game for iPhone in which you play as
 
 | Release date | 9 November 2026, worldwide except mainland China |
 
-| Platform | iPhone, iOS 15.0 or later. Android: in development, no date announced |
+| Platform | iPhone, iOS 15.0 or later. Android · Closed testing |
 
 | Price | Free, with optional in-app purchases |
 
@@ -818,7 +837,7 @@ Related: all features (/features/), the 10 species (/species/), FAQ (/faq/).
 ## Support
 URL: https://mosquitosim.com/support/
 
-For help with Mosquito Simulator: Bite & Run, email alimertgulec38@gmail.com (mailto:alimertgulec38@gmail.com?subject=Mosquito%20support). We answer within 2 business days. Please include your device model and, for purchases, the date of the purchase. Most questions are answered below.
+For help with Mosquito Simulator: Bite & Run, email info@alimertgulec.com (mailto:info@alimertgulec.com?subject=Mosquito%20support). We answer within 2 business days. Please include your device model and, for purchases, the date of the purchase. Most questions are answered below.
 
 ### My purchase did not arrive
 

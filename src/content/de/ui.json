@@ -6,7 +6,7 @@
   "home": "Startseite",
   "cta": "Gratis im App Store laden",
   "cta_short": "Gratis laden",
-  "cta_note": "Gratis · iPhone · ab iOS 15 · Android nicht angekündigt",
+  "cta_note": "Gratis · iPhone · ab iOS 15 · Android · Geschlossener Test",
   "brand_tagline": "Sei die Mücke. Stechen, ausweichen, vor dem Morgengrauen entkommen.",
   "published": "Veröffentlicht",
   "updated": "Aktualisiert",
@@ -29,5 +29,6 @@
   "screenshot_label": "Screenshot aus dem Spiel",
   "toc": "Auf dieser Seite",
   "breadcrumb_label": "Brotkrümelnavigation",
-  "lang_notice": ""
+  "lang_notice": "",
+  "play_link": "Stichspiel ausprobieren"
 }

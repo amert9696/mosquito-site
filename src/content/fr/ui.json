@@ -6,7 +6,7 @@
   "home": "Accueil",
   "cta": "Télécharger gratuitement sur l'App Store",
   "cta_short": "Jouer gratuitement",
-  "cta_note": "Gratuit · iPhone · iOS 15 ou ultérieur · Android pas encore annoncé",
+  "cta_note": "Gratuit · iPhone · iOS 15 ou ultérieur · Android · Test fermé",
   "brand_tagline": "Deviens le moustique. Pique, esquive, fuis avant l'aube.",
   "published": "Publié le",
   "updated": "Mis à jour le",
@@ -29,5 +29,6 @@
   "screenshot_label": "Capture d'écran du jeu",
   "toc": "Sur cette page",
   "breadcrumb_label": "Fil d'Ariane",
-  "lang_notice": ""
+  "lang_notice": "",
+  "play_link": "Essayer le défi"
 }

@@ -6,7 +6,7 @@
   "home": "Inicio",
   "cta": "Descarga gratis en el App Store",
   "cta_short": "Descárgalo gratis",
-  "cta_note": "Gratis · iPhone · iOS 15 o posterior · Android sin anunciar",
+  "cta_note": "Gratis · iPhone · iOS 15 o posterior · Android · Prueba cerrada",
   "brand_tagline": "Sé el mosquito. Pica, esquiva y escapa antes del amanecer.",
   "published": "Publicado",
   "updated": "Actualizado",
@@ -29,5 +29,6 @@
   "screenshot_label": "Captura de pantalla del juego",
   "toc": "En esta página",
   "breadcrumb_label": "Ruta de navegación",
-  "lang_notice": ""
+  "lang_notice": "",
+  "play_link": "Prueba la picadura"
 }

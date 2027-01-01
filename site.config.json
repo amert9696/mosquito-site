@@ -1,6 +1,6 @@
 {
   "base_url": "https://mosquitosim.com/",
-  "contact_email": "alimertgulec38@gmail.com",
+  "contact_email": "info@alimertgulec.com",
   "press_email": "",
   "app_store_id": "6827985347",
   "app_store_url": "https://apps.apple.com/app/id6827985347",
@@ -10,17 +10,17 @@
   "developer_same_as": [
     "https://apps.apple.com/developer/ali-mert-gulec/id1697123763"
   ],
-  "indexnow_key": "",
+  "indexnow_key": "9a4366ad333b1fa2009e431286a9db3d",
   "analytics_head_html": "",
-  "site_updated": "2026-11-25",
+  "site_updated": "2026-12-28",
   "game": {
     "name": "Mosquito Simulator: Bite & Run",
     "alternate_names": ["Sivrisinek Oyunu: Isır ve Kaç", "Mücke Simulator: Stich & Weg", "モスキート：蚊のいたずらシミュレーター"],
     "release_date": "2026-11-09",
-    "version": "1.0",
+    "version": "1.1.1",
     "min_os": "iOS 15.0 or later",
     "content_rating": "9+",
-    "file_size": "393 MB",
+    "file_size": "408 MB",
     "game_languages": ["en", "tr", "de", "es", "fr", "ar"],
     "genres": ["Simulation", "Action", "Stealth"]
   }
