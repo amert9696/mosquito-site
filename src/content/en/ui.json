@@ -30,5 +30,13 @@
   "toc": "On this page",
   "breadcrumb_label": "Breadcrumb",
   "lang_notice": "",
-  "play_link": "Play the bite challenge"
+  "play_link": "Play the bite challenge",
+  "slider_label": "Three special mosquitoes",
+  "slider_role": "slider",
+  "slider_slide": "picture",
+  "slider_prev": "Previous picture",
+  "slider_next": "Next picture",
+  "slider_pause": "Pause the pictures",
+  "slider_play": "Play the pictures",
+  "slider_artwork": "Design artwork"
 }

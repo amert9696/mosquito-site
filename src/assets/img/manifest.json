@@ -344,36 +344,6 @@
    }
   ]
  },
- "new-hero": {
-  "src": "h_big.png + gold_bg.jpg",
-  "variants": [
-   {
-    "w": 1280,
-    "h": 587,
-    "stem": "new-hero-1280"
-   },
-   {
-    "w": 1920,
-    "h": 880,
-    "stem": "new-hero-1920"
-   }
-  ]
- },
- "new-hero-tall": {
-  "src": "gold_bg.jpg",
-  "variants": [
-   {
-    "w": 720,
-    "h": 473,
-    "stem": "new-hero-tall-720"
-   },
-   {
-    "w": 1080,
-    "h": 710,
-    "stem": "new-hero-tall-1080"
-   }
-  ]
- },
  "new-bite": {
   "src": "bite_clean.jpg",
   "variants": [
@@ -486,6 +456,96 @@
     "w": 640,
     "h": 360,
     "stem": "new-metro-wide-640"
+   }
+  ]
+ },
+ "special-goldseam": {
+  "src": "design_goldseam.jpg",
+  "variants": [
+   {
+    "w": 1280,
+    "h": 672,
+    "stem": "special-goldseam-1280"
+   },
+   {
+    "w": 1920,
+    "h": 1008,
+    "stem": "special-goldseam-1920"
+   }
+  ]
+ },
+ "special-goldseam-tall": {
+  "src": "design_goldseam.jpg",
+  "variants": [
+   {
+    "w": 720,
+    "h": 517,
+    "stem": "special-goldseam-tall-720"
+   },
+   {
+    "w": 1080,
+    "h": 775,
+    "stem": "special-goldseam-tall-1080"
+   }
+  ]
+ },
+ "special-lantern": {
+  "src": "design_lantern.jpg",
+  "variants": [
+   {
+    "w": 1280,
+    "h": 672,
+    "stem": "special-lantern-1280"
+   },
+   {
+    "w": 1920,
+    "h": 1008,
+    "stem": "special-lantern-1920"
+   }
+  ]
+ },
+ "special-lantern-tall": {
+  "src": "design_lantern.jpg",
+  "variants": [
+   {
+    "w": 720,
+    "h": 517,
+    "stem": "special-lantern-tall-720"
+   },
+   {
+    "w": 1080,
+    "h": 775,
+    "stem": "special-lantern-tall-1080"
+   }
+  ]
+ },
+ "special-crystal": {
+  "src": "design_crystal.jpg",
+  "variants": [
+   {
+    "w": 1280,
+    "h": 672,
+    "stem": "special-crystal-1280"
+   },
+   {
+    "w": 1920,
+    "h": 1008,
+    "stem": "special-crystal-1920"
+   }
+  ]
+ },
+ "special-crystal-tall": {
+  "src": "design_crystal.jpg",
+  "variants": [
+   {
+    "w": 720,
+    "h": 517,
+    "stem": "special-crystal-tall-720"
+   },
+   {
+    "w": 1080,
+    "h": 776,
+    "stem": "special-crystal-tall-1080"
    }
   ]
  }

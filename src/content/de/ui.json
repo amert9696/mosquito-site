@@ -30,5 +30,13 @@
   "toc": "Auf dieser Seite",
   "breadcrumb_label": "Brotkrümelnavigation",
   "lang_notice": "",
-  "play_link": "Stichspiel ausprobieren"
+  "play_link": "Stichspiel ausprobieren",
+  "slider_label": "Drei besondere Mücken",
+  "slider_role": "Bildwechsler",
+  "slider_slide": "Bild",
+  "slider_prev": "Vorheriges Bild",
+  "slider_next": "Nächstes Bild",
+  "slider_pause": "Bilder anhalten",
+  "slider_play": "Bilder abspielen",
+  "slider_artwork": "Designbild"
 }

@@ -227,7 +227,7 @@ def main():
 
     # weights
     img_dir = OUT / "assets" / "img"
-    hero = sorted([*img_dir.glob("new-hero-*"), *img_dir.glob("landed-on-skin-*")])
+    hero = sorted([*img_dir.glob("special-goldseam-*"), *img_dir.glob("landed-on-skin-*")])
     for f in hero:
         kb = f.stat().st_size / 1024
         print(f"hero {f.name}: {kb:.1f} KB")

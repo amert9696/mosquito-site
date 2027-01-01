@@ -45,7 +45,7 @@ Always run the plain `python3 build.py` last before committing, so the committed
 
 - English is the master. Each page file has front matter (`title` 30–60 chars, `description` ≤ 155, `h1`, `nav`,
   `published`, `modified`) and an HTML fragment. Change `modified` only when the content really changes.
-- Placeholders: `[[url:species]]` localized link, `[[img:id|alt|caption]]`, `[[hero:…]]`, `[[banner:id|alt|caption]]`
+- Placeholders: `[[url:species]]` localized link, `[[img:id|alt|caption]]`, `[[hero:…]]`, `[[slides]] … [[/slides]]` (one line `id|alt|name` each)
   (full-width home hero, uses `id` and `id-tall`), `[[species:id|alt]]`,
   `[[cta]]` App Store button, `[[email:Subject]]` contact link, `[[appstore]]`, `[[asset:img/file]]`.
 - After changing English, update the other six languages and run `python3 tools/check_translation.py <lang>`.

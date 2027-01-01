@@ -30,5 +30,13 @@
   "toc": "Sur cette page",
   "breadcrumb_label": "Fil d'Ariane",
   "lang_notice": "",
-  "play_link": "Essayer le défi"
+  "play_link": "Essayer le défi",
+  "slider_label": "Trois moustiques spéciaux",
+  "slider_role": "carrousel",
+  "slider_slide": "image",
+  "slider_prev": "Image précédente",
+  "slider_next": "Image suivante",
+  "slider_pause": "Mettre les images en pause",
+  "slider_play": "Relancer les images",
+  "slider_artwork": "Illustration"
 }

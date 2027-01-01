@@ -177,21 +177,41 @@ class Site:
         cap = f"<figcaption>{caption}</figcaption>" if caption else ""
         return f'<figure class="{cls}">{self.picture(key, alt, sizes, eager=hero)}{cap}</figure>'
 
-    def banner(self, key, alt, caption):
-        """Full-width hero: [[banner:id|alt|caption]] uses image id on wide screens and id-tall on phones."""
+    def slides(self, lang, rows):
+        """Hero slider: [[slides]] with one line "image id|alt|name" per picture. id is for wide screens, id-tall for phones.
+
+        Without JavaScript the first picture stands still. slides.js loads the others after the page and moves them."""
+        ui = self.ui[lang]
+
         def srcset(k, ext):
             return ", ".join(f"{self.asset('img/' + x['stem'] + '.' + ext)} {x['w']}w" for x in self.img[k]["variants"])
-        rows = ""
-        for k, media in ((key + "-tall", TALL), (key, WIDE)):
-            v = self.img[k]["variants"][-1]
-            for ext in ("avif", "webp"):
-                rows += (f'<source media="{media}" type="image/{ext}" srcset="{srcset(k, ext)}" sizes="100vw" '
-                         f'width="{v["w"]}" height="{v["h"]}">')
-        v = self.img[key]["variants"][-1]
-        return (f'<figure class="hero-banner"><picture>{rows}<img src="{self.asset("img/" + v["stem"] + ".webp")}" width="{v["w"]}" '
-                f'height="{v["h"]}" alt="{esc(alt)}" fetchpriority="high"></picture><figcaption>{caption}</figcaption></figure>')
+        out = ""
+        for i, (key, alt, name) in enumerate(rows):
+            src = ""
+            for k, media in ((key + "-tall", TALL), (key, WIDE)):
+                v = self.img[k]["variants"][-1]
+                for ext in ("avif", "webp"):
+                    src += (f'<source media="{media}" type="image/{ext}" srcset="{srcset(k, ext)}" sizes="100vw" '
+                            f'width="{v["w"]}" height="{v["h"]}">')
+            v = self.img[key]["variants"][-1]
+            out += (f'<figure class="slide{"" if i else " on"}" role="group" aria-roledescription="{esc(ui["slider_slide"])}" '
+                    f'aria-label="{i + 1} / {len(rows)}"{" hidden" if i else ""}><picture>{src}'
+                    f'<img src="{self.asset("img/" + v["stem"] + ".webp")}" width="{v["w"]}" height="{v["h"]}" alt="{esc(alt)}" '
+                    f'{"loading=" + chr(34) + "lazy" + chr(34) if i else "fetchpriority=" + chr(34) + "high" + chr(34)}></picture>'
+                    f'<figcaption><b>{esc(name)}</b> · {esc(ui["slider_artwork"])}</figcaption></figure>')
 
-    def banner_preload(self, key):
+        def button(cls, label, path):
+            return (f'<button type="button" class="{cls}" aria-label="{esc(label)}"><svg viewBox="0 0 24 24" width="20" height="20" '
+                    f'fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" '
+                    f'aria-hidden="true">{path}</svg></button>')
+        controls = (button("prev", ui["slider_prev"], '<path d="M15 5l-7 7 7 7"/>')
+                    + button("hold", ui["slider_pause"], '<path class="i-pause" d="M9 6v12M15 6v12"/><path class="i-play" d="M8 5.5v13l10.5-6.5z"/>')
+                    + button("next", ui["slider_next"], '<path d="M9 5l7 7-7 7"/>'))
+        return (f'<div class="slides" role="region" aria-roledescription="{esc(ui["slider_role"])}" aria-label="{esc(ui["slider_label"])}" '
+                f'data-pause="{esc(ui["slider_pause"])}" data-play="{esc(ui["slider_play"])}"><div class="slide-box">{out}</div>'
+                f'<div class="slide-keys" hidden>{controls}</div></div>')
+
+    def slide_preload(self, key):
         return "".join(
             '<link rel="preload" as="image" type="image/avif" media="{}" imagesrcset="{}" imagesizes="100vw" fetchpriority="high">\n'.format(
                 media, ", ".join(f"{self.asset('img/' + x['stem'] + '.avif')} {x['w']}w" for x in self.img[k]["variants"]))
@@ -218,12 +238,12 @@ class Site:
             images.append((key, strip_tags(alt)))
             return self.figure(key, strip_tags(alt), cap, hero)
 
-        def banner(m):
-            key, alt, cap = m.group(1).split("|")
-            images.append((key, strip_tags(alt)))
-            return self.banner(key, strip_tags(alt), cap)
+        def slides(m):
+            rows = [line.split("|") for line in m.group(1).strip().splitlines()]
+            images.extend((key, strip_tags(alt)) for key, alt, _ in rows)
+            return self.slides(lang, rows)
 
-        body = re.sub(r"\[\[banner:([^\]]+)\]\]", banner, body)
+        body = re.sub(r"\[\[slides\]\]\n(.*?)\n\[\[/slides\]\]", slides, body, flags=re.S)
         body = re.sub(r"\[\[hero:([^\]]+)\]\]", lambda m: img(m, True), body)
         body = re.sub(r"\[\[img:([^\]]+)\]\]", img, body)
 
@@ -405,7 +425,7 @@ class Site:
         if key in ("home", "how-to-play", "modes"):
             link = f'<a class="play-link" href="{self.href(lang,"play")}">▶ {esc(ui["play_link"])}</a>'
             intro = intro.replace('<div class="cta">',link+'<div class="cta">',1) if '<div class="cta">' in intro else intro+link
-        hero = re.search(r'<figure class="hero-banner">.*?</figure>', intro, re.S)
+        hero = re.search(r'<div class="slides".*?</button></div></div>', intro, re.S)
         if key == "home" and hero:
             intro_wo = intro.replace(hero.group(0), "")
             head_html = f'{hero.group(0)}<div class="wrap hero-over"><div class="hero-text"><h1>{esc(meta["h1"])}</h1>{intro_wo}</div></div>'
@@ -500,7 +520,7 @@ class Site:
 
         preload = ""
         if key == "home" and hero:
-            preload = self.banner_preload(re.search(r"\[\[banner:([^|\]]+)", raw).group(1))
+            preload = self.slide_preload(re.search(r"\[\[slides\]\]\n([^|]+)", raw).group(1))
 
         if lang != "en":
             # Cinzel applies the page language's casing rules (Turkish i -> İ); keep the English brand name English.
@@ -511,6 +531,8 @@ class Site:
                + "\n<body>\n" + self.header(lang, key) + "\n" + main + "\n" + self.footer(lang) + "\n</body>\n</html>\n")
         if key == "play":
             doc = doc.replace("</head>", f'<script defer src="{self.asset(self.js_name)}"></script>\n</head>')
+        if 'class="slides"' in doc:
+            doc = doc.replace("</head>", f'<script defer src="{self.asset(self.slides_name)}"></script>\n</head>')
         self.write(self.rel(lang, key) + ("index.html" if self.rel(lang, key).endswith("/") or self.rel(lang, key) == "" else ""), doc)
         self.sitemap.append((key, lang, meta["modified"]))
 
@@ -567,6 +589,9 @@ class Site:
         js = (SRC / "assets" / "bite.js").read_text()
         self.js_name = "bite." + hashlib.sha256(js.encode()).hexdigest()[:10] + ".js"
         self.write("assets/" + self.js_name, js)
+        js = (SRC / "assets" / "slides.js").read_text()
+        self.slides_name = "slides." + hashlib.sha256(js.encode()).hexdigest()[:10] + ".js"
+        self.write("assets/" + self.slides_name, js)
         for d in ("fonts", "img"):
             for f in sorted((SRC / "assets" / d).iterdir()):
                 if f.name == "manifest.json" or f.name.startswith("."):

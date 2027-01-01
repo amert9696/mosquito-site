@@ -30,5 +30,13 @@
   "toc": "Bu sayfada",
   "breadcrumb_label": "Sayfa yolu",
   "lang_notice": "",
-  "play_link": "Sivrisinek oyununu dene"
+  "play_link": "Sivrisinek oyununu dene",
+  "slider_label": "Üç özel sivrisinek",
+  "slider_role": "kaydırıcı",
+  "slider_slide": "görsel",
+  "slider_prev": "Önceki görsel",
+  "slider_next": "Sonraki görsel",
+  "slider_pause": "Görselleri durdur",
+  "slider_play": "Görselleri oynat",
+  "slider_artwork": "Tasarım görseli"
 }

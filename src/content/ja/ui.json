@@ -30,5 +30,13 @@
   "toc": "このページの内容",
   "breadcrumb_label": "パンくずリスト",
   "lang_notice": "ゲーム本体はまだ日本語に対応していません（英語・スペイン語・フランス語・ドイツ語・トルコ語・アラビア語）。",
-  "play_link": "吸血に挑戦する"
+  "play_link": "吸血に挑戦する",
+  "slider_label": "特別な3匹の蚊",
+  "slider_role": "スライダー",
+  "slider_slide": "画像",
+  "slider_prev": "前の画像",
+  "slider_next": "次の画像",
+  "slider_pause": "画像を止める",
+  "slider_play": "画像を動かす",
+  "slider_artwork": "デザイン画"
 }

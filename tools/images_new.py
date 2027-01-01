@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Web images for the home page's "new version" part: the wide and the tall hero, room crops and store-picture crops.
+"""Web images for the home page's "new version" part: the three pictures of the slider, room crops and store-picture crops.
 
     python3 tools/images_new.py /path/to/source-pictures
 
@@ -10,7 +10,7 @@ import json
 import sys
 from pathlib import Path
 
-from PIL import Image, ImageChops, ImageDraw, ImageEnhance, ImageFilter, ImageFont
+from PIL import Image, ImageChops, ImageDraw, ImageEnhance, ImageFilter, ImageFont, ImageOps
 
 from images import FONTS, OUT, encode
 
@@ -39,7 +39,7 @@ def ramp(w, h, x0, x1):
 
 
 def hero_wide():
-    """2400x1100: the insect on the right, night on the left where the text stands."""
+    """2400x1100, for the link preview: the insect on the right, night on the left where the text stands."""
     w, h = 2400, 1100
     bg = Image.open(SRC / "gold_bg.jpg").convert("RGB")
     back = bg.resize((w, round(bg.height * w / bg.width))).crop((0, 100, w, 100 + h)).filter(ImageFilter.GaussianBlur(120))
@@ -54,14 +54,27 @@ def hero_wide():
     return im
 
 
-def hero_tall():
-    """1080x710 for phones: closer on head and body; the page's night colour rises from below."""
-    im = Image.open(SRC / "gold_bg.jpg").convert("RGB").crop((420, 70, 2100, 1174)).resize((1080, 710), Image.LANCZOS)
-    fade = Image.new("L", im.size, 0)
-    d = ImageDraw.Draw(fade)
-    for y in range(470, 710):
-        d.line([(0, y), (1080, y)], fill=round(255 * ((y - 470) / 239) ** 1.3))
-    return Image.composite(Image.new("RGB", im.size, NIGHT), im, fade)
+# the three design pictures: id -> (left edge in the 2400x1260 wide picture, scale width, phone crop)
+SPECIALS = {
+    "special-goldseam": ("design_goldseam.jpg", 727, 1900, (470, 40, 2490, 1490)),
+    "special-lantern": ("design_lantern.jpg", 765, 1900, (420, 30, 2440, 1480)),
+    "special-crystal": ("design_crystal.jpg", 800, 2000, (400, 110, 2270, 1453)),
+}
+
+
+def special_wide(name, left, width):
+    """2400x1260: the insect right of the text; the dark room and the arm run on to the left as a soft mirror image."""
+    w, h = 2400, 1260
+    im = Image.open(SRC / name).convert("RGB")
+    im = im.resize((width, round(im.height * width / im.width)), Image.LANCZOS)
+    top = h - im.height
+    big = Image.new("RGB", (left + width, h))
+    big.paste(im, (left, top))
+    big.paste(ImageOps.mirror(im).crop((width - left, 0, width, im.height)), (0, top))
+    big.paste(ImageOps.flip(big.crop((0, top, left + width, 2 * top))), (0, 0))
+    soft = big.filter(ImageFilter.GaussianBlur(40))
+    keep = ImageChops.multiply(ramp(*big.size, left, left + 160), ramp(h, left + width, top, top + 120).transpose(Image.TRANSPOSE))
+    return Image.composite(big, soft, keep).crop((0, 0, w, h))
 
 
 def share_card():
@@ -97,8 +110,9 @@ def add(manifest, key, img, widths, src, **q):
 def main():
     path = OUT / "manifest.json"
     manifest = json.loads(path.read_text())
-    add(manifest, "new-hero", hero_wide(), (1280, 1920), "h_big.png + gold_bg.jpg", quality_webp=80, quality_avif=58)
-    add(manifest, "new-hero-tall", hero_tall(), (720, 1080), "gold_bg.jpg", quality_webp=80, quality_avif=58)
+    for key, (name, left, width, box) in SPECIALS.items():
+        add(manifest, key, special_wide(name, left, width), (1280, 1920), name, quality_webp=78, quality_avif=56)
+        add(manifest, key + "-tall", Image.open(SRC / name).convert("RGB").crop(box), (720, 1080), name, quality_webp=78, quality_avif=56)
     for key, (name, box, widths) in CROPS.items():
         add(manifest, key, Image.open(SRC / name).convert("RGB").crop(box), widths, name)
     share_card()

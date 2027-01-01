@@ -30,5 +30,13 @@
   "toc": "Nesta página",
   "breadcrumb_label": "Trilha de navegação",
   "lang_notice": "O jogo ainda não tem versão em português: ele pode ser jogado em inglês, espanhol, francês, alemão, turco e árabe.",
-  "play_link": "Testar a picada"
+  "play_link": "Testar a picada",
+  "slider_label": "Três mosquitos especiais",
+  "slider_role": "carrossel",
+  "slider_slide": "imagem",
+  "slider_prev": "Imagem anterior",
+  "slider_next": "Próxima imagem",
+  "slider_pause": "Pausar as imagens",
+  "slider_play": "Retomar as imagens",
+  "slider_artwork": "Arte conceitual"
 }

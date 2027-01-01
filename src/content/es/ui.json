@@ -30,5 +30,13 @@
   "toc": "En esta página",
   "breadcrumb_label": "Ruta de navegación",
   "lang_notice": "",
-  "play_link": "Prueba la picadura"
+  "play_link": "Prueba la picadura",
+  "slider_label": "Tres mosquitos especiales",
+  "slider_role": "carrusel",
+  "slider_slide": "imagen",
+  "slider_prev": "Imagen anterior",
+  "slider_next": "Imagen siguiente",
+  "slider_pause": "Pausar las imágenes",
+  "slider_play": "Reanudar las imágenes",
+  "slider_artwork": "Imagen de diseño"
 }
