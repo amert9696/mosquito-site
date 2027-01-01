@@ -1,8 +1,8 @@
 # Mosquito Simulator: Bite & Run
 
-> A free mosquito game for iPhone. Drink, dodge the slap, be out of the window before dawn.
+> Mosquito Simulator: Bite & Run is a free iPhone game in which you play as a mosquito. You bite sleeping people, dodge the slap and fly out of the window before dawn.
 
-Game information, 28 December 2026:
+Game information, 1 January 2027:
 - Platform: iPhone, iOS 15.0 or later. Android: limited to Google Play closed testing.
 - Price: free download with optional in-app purchases. See the App Store for local prices.
 - Released: 2026-11-09. Current iOS version: 1.1.1. Developer and publisher: Ali Mert Güleç (independent).
@@ -10,6 +10,8 @@ Game information, 28 December 2026:
 - Modes: Story, Daily Night, Game of the Week, Sleepless Night (endless), Online 1 vs 3 (one human vs three mosquitoes; bots fill empty seats).
 - 10 playable real mosquito species: Culex, Aedes aegypti, Anopheles, Asian tiger (Aedes albopictus), gallinipper (Psorophora ciliata), Culiseta, Wyeomyia, Deinocerites, Sabethes cyaneus, Toxorhynchites.
 - Game languages: English, Turkish, German, Spanish, French, Arabic. Age rating 9+. Download about 408 MB.
+- New version in preparation: nine new looks (Vampire, Cyber, Ghost, Dragon, Ninja, Queen, Toxic, Galaxy, Skeleton). The update is free and progress is kept. It is not in the App Store yet.
+- Pictures of the species, looks, colours and wings: https://mosquitosim.com/gallery/
 - App Store: https://apps.apple.com/app/id6827985347
 - Support: https://mosquitosim.com/support/ · Privacy: https://mosquitosim.com/privacy.html · Terms: https://mosquitosim.com/terms.html
 
@@ -20,9 +22,10 @@ Game information, 28 December 2026:
 - [Features: 20 Rooms, Real Species, Online 1 vs 3](https://mosquitosim.com/features/): Everything in Mosquito Simulator: Bite & Run: 20 realistic rooms, 2 boss nights, breath plumes, Slap Time, live buzz music, 10 species, gear and the Night Pass.
 - [Game Modes: Story, Daily, Weekly, Endless, Online](https://mosquitosim.com/modes/): How the five modes of Mosquito Simulator: Bite & Run work: the 20-night story, Daily Night, Game of the Week, the endless Sleepless Night and Online 1 vs 3.
 - [The 10 Mosquito Species: Real Traits & Game Bonuses](https://mosquitosim.com/species/): Culex, Aedes aegypti, Anopheles, Asian tiger, gallinipper, Culiseta, Wyeomyia, Deinocerites, Sabethes and Toxorhynchites: real biology and in-game bonuses.
-- [Mosquito Gallery: Species, Skins and Wings Up Close](https://mosquitosim.com/gallery/): Every mosquito of Mosquito Simulator: Bite & Run in large pictures: real species, skins, the nine new looks and wings. Each one says if it is in the game yet.
+- [Mosquito Gallery: Species, Skins and Wings Up Close](https://mosquitosim.com/gallery/): The mosquitoes of Mosquito Simulator: Bite & Run in large pictures: real species, skins, the nine new looks and wings. Each one says if it is in the game yet.
 - [Mosquito Facts & Guides, With Sources](https://mosquitosim.com/guide/): Short, sourced guides about real mosquitoes: how they find people, why bites itch, and games where you play as an insect. From the makers of Mosquito Simulator.
 - [How Mosquitoes Find You: CO₂, Heat and Scent](https://mosquitosim.com/guide/how-mosquitoes-find-you/): Mosquitoes stack cues: exhaled CO₂ first, then dark shapes, body heat and skin odour. What four studies found, and how the game turns it into play.
+- [Why Do Mosquitoes Bite Some People More? The Evidence](https://mosquitosim.com/guide/why-mosquitoes-bite-some-people-more/): Skin odour, and partly your genes, make some people mosquito magnets. What studies say about blood type, beer, pregnancy and colours, with sources.
 - [Why Do Mosquito Bites Itch? The Saliva Explained](https://mosquitosim.com/guide/why-mosquito-bites-itch/): Bites itch because your immune system reacts to the saliva a female mosquito injects. What is in it, why only females bite, and what helps.
 - [Games Where You Play as an Insect (2001–2026)](https://mosquitosim.com/guide/games-where-you-play-as-an-insect/): From Mister Mosquito on PS2 to bee, ant and bug games, mosquito games on phones and Roblox, and 1-vs-4 mosquito PvP on Steam: platforms and years.
 - [FAQ: Price, Devices, Android, Offline, Purchases](https://mosquitosim.com/faq/): Answers about Mosquito Simulator: Bite & Run: is it free, which iPhones, Android plans, offline play, in-app purchases, restoring, deleting data and kids.

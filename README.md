@@ -1,7 +1,8 @@
 # mosquito-site
 
 Landing, support and legal website for **Mosquito Simulator: Bite & Run** (iPhone, App Store id 6827985347).
-Static HTML built by one Python script (standard library only). No framework, no JavaScript, no cookies.
+Static HTML built by one Python script (standard library only). No framework, no outside scripts, no cookies; two small own
+scripts (slider and gallery buttons, browser game).
 
 Live (Cloudflare Workers, `wrangler deploy` after `python3 build.py --out dist`): https://mosquitosim.com/
 
@@ -18,9 +19,10 @@ src/legal/            ← privacy.html, terms.html (English + Turkish summary; n
 src/assets/           ← site.css, self-hosted fonts (Cinzel, Barlow; SIL OFL), processed images
 tools/images.py       ← turns picked in-game frames from ../mosquito-game into AVIF/WebP, OG card, favicons
 tools/images_new.py   ← home page pictures of the new version (hero, rooms); sources are kept outside the repo
+tools/images_film.py  ← the large pictures of the 2027 design and the gallery (sources outside the repo)
 tools/check_translation.py  ← structure check of a translation against English
 tools/verify.py       ← link / hreflang / JSON-LD / HTML checks against a running local server
-tools/indexnow.py     ← pings IndexNow (needs a custom domain)
+tools/indexnow.py     ← tells IndexNow about the pages whose `modified` equals `site_updated` in the config
 SEO-GEO-CHECKLIST.md  ← rulebook rule id → how the site satisfies it
 ```
 
@@ -48,6 +50,11 @@ Always run the plain `python3 build.py` last before committing, so the committed
 - Placeholders: `[[url:species]]` localized link, `[[img:id|alt|caption]]`, `[[hero:…]]`, `[[slides]] … [[/slides]]` (one line `id|alt|name` each)
   (full-width home hero, uses `id` and `id-tall`), `[[species:id|alt]]`,
   `[[cta]]` App Store button, `[[email:Subject]]` contact link, `[[appstore]]`, `[[asset:img/file]]`.
+- `[[scene key|classes|alt]] … [[/scene]]` full-screen picture with text on it. `[[show label]]` … `[[/show]]` gallery row, one line per
+  insect: `key|alt|name|line|state`, state is `now` (in the game), `soon` (coming version) or `making` (still being made).
+- Gallery: the three design pictures at the top carry "Design artwork". When studio pictures of the same strength exist,
+  replace the pictures in `tools/images_film.py` and take the caption out of the seven `gallery.html` files.
+- A new guide article: one file per language, then add its key to `PAGES`, `ARTICLES` and `HEAD_ART` in build.py and a card in `guide.html`.
 - After changing English, update the other six languages and run `python3 tools/check_translation.py <lang>`.
   The translations are native-style copy but have not had a human native review yet: get one for ja and pt-br first.
 - Images: edit the picks in `tools/images.py`, run `python3 tools/images.py`, rebuild. Only real in-game frames.
@@ -75,47 +82,64 @@ App Analytics → Sources → Web Referrer.
 
 ## Deploy
 
-### GitHub Pages (current)
+The site runs on Cloudflare Workers static assets (`wrangler.jsonc`), project `mosquito-site`.
 
-Repository settings → Pages → "Deploy from a branch" → `main` / root (as today). Build, commit the generated files,
-push. Nothing else to configure. GitHub Pages **ignores `_headers`** (no custom headers or cache rules there).
+```bash
+python3 build.py --out dist && python3 build.py   # dist for the deploy, root for the repo
+git commit && git push
+npx wrangler deploy                               # prints the version id
+python3 tools/indexnow.py                         # only after real content changes; set site_updated first
+```
 
-### Cloudflare Pages + custom domain (recommended next step)
+Going back: `npx wrangler rollback <version id>` (ids: `npx wrangler deployments list`).
+The live branch is `growth/mosquito-2-site`. `app-ads.txt` may only contain the exact line(s) AdMob gives.
 
-Needed for: a root-level `robots.txt`, `llms.txt`, `app-ads.txt` (AdMob only reads it at the root of the developer
-website domain) and IndexNow; also gives the security/cache headers in `_headers`.
+## Google ve Bing: bir kez yapılacaklar (Türkçe)
 
-1. Buy the domain (open decision) and add it to Cloudflare.
-2. Set `base_url` in `site.config.json` to `https://<domain>/` and rebuild. Everything (canonical, hreflang, sitemap,
-   OG, JSON-LD, robots, llms) follows from that one value; `_headers` paths too.
-3. Cloudflare Pages → Create project → connect this repo. Build command: `python3 build.py --out dist`
-   (add `--base https://<domain>/` if you prefer not to change the config), output directory: `dist`.
-   Or build locally and use direct upload of `dist/`.
-4. Custom domain → attach. Security → Bots: make sure "Block AI bots" / AI Crawl Control does not block search bots
-   (rulebook BOT-03); robots.txt already allows them.
-5. Move the old URLs: in App Store Connect update Support URL, Marketing URL (= the new domain, needed for
-   app-ads.txt) and Privacy Policy URL in the next version. Keep the GitHub Pages site up and replace each old page
-   with a redirect page (`<meta http-equiv="refresh">` + canonical to the new URL), because GitHub Pages cannot send
-   301s. Keep it for at least a year.
-6. Fill `app-ads.txt` with the exact line(s) from AdMob (AdMob → Apps → app-ads.txt). Never invent publisher ids.
+Bu adımlar hesap ister, o yüzden site tarafından yapılamaz. İki ayrı yer var, her biri bir kez yapılır.
 
-## After every deploy (new-site checklist, rulebook §20.2)
+### Google Search Console
 
-1. **Google Search Console:** add a property (URL-prefix `https://amert9696.github.io/mosquito-site/` now, Domain
-   property after the move). Submit `sitemap.xml`. Inspect the home URL and request indexing.
-2. **Bing Webmaster Tools:** import from GSC, submit the sitemap, enable AI Performance reports.
-3. **Yandex Webmaster** (Turkey traffic): add and submit the sitemap.
-4. **IndexNow** (custom domain only): set `indexnow_key`, rebuild, deploy, `python3 tools/indexnow.py`.
-5. **Rich results test** on home, FAQ, an article and species (https://search.google.com/test/rich-results) and
-   https://validator.schema.org.
-6. **PageSpeed Insights** on home (mobile) and one article.
-7. **Wikidata:** create an item for the game (official website, App Store app ID, developer, publication date
-   2026-11-09) and add it to `developer_same_as` / game `sameAs`.
-8. **AI check (dated, per model):** ask ChatGPT, Gemini, Perplexity and Claude "What is Mosquito Simulator: Bite &
-   Run?" with and without web search; keep a log (rulebook OLC-04/05, ENT-10, BOT-06).
+1. https://search.google.com/search-console adresini aç, kendi Google hesabınla gir.
+2. Sol üstteki listeden **Mülk ekle**'yi seç.
+3. Soldaki **Alan adı** kutusuna `mosquitosim.com` yaz, **Devam**'a bas.
+4. Google bir TXT kaydı gösterir (`google-site-verification=...`). **Kopyala**'ya bas.
+5. Başka sekmede https://dash.cloudflare.com aç, `mosquitosim.com`'u seç, **DNS → Records → Add record**.
+   Type: `TXT`, Name: `@`, Content: kopyaladığın satır. **Save**.
+6. Search Console'a dön, **Doğrula**'ya bas. Olmazsa on beş dakika bekleyip yeniden dene. TXT kaydını sonra silme.
+7. Sol menüde **Site haritaları** → kutuya `https://mosquitosim.com/sitemap.xml` yaz → **Gönder**.
+   Site haritası resimleri de içerir, ayrıca resim haritası göndermek gerekmez.
+8. Üstteki arama kutusuna sırayla şu adresleri yapıştır, her birinde **Dizine eklenmesini iste**'ye bas:
+   - `https://mosquitosim.com/`
+   - `https://mosquitosim.com/tr/`
+   - `https://mosquitosim.com/gallery/`
+   - `https://mosquitosim.com/tr/gallery/`
+   - `https://mosquitosim.com/guide/why-mosquitoes-bite-some-people-more/`
+   - `https://mosquitosim.com/tr/guide/why-mosquitoes-bite-some-people-more/`
+9. Birkaç hafta sonra **Performans** sayfasına bak: **Sorgular** hangi kelimelerle bulunduğunu, arama türü **Resim**
+   seçilince galerinin ne yaptığını gösterir.
+
+### Bing Webmaster Tools
+
+1. https://www.bing.com/webmasters aç, Google hesabınla gir.
+2. **Import from Google Search Console** → **Import** → izin ver → `mosquitosim.com`'u seç → **Import**.
+   Böylece ayrıca doğrulama gerekmez. (Önce yukarıdaki Google adımları bitmiş olmalı.)
+3. Sol menüde **Sitemaps** → `https://mosquitosim.com/sitemap.xml` listede yoksa **Submit sitemap** ile ekle.
+4. Sol menüde **IndexNow** sayfasında gönderilen adresler görünür; orada yapılacak bir şey yok.
+5. Varsa **AI Performance** sayfası, Copilot cevaplarında sitenin kaç kez kaynak gösterildiğini söyler.
+
+Menü adları zamanla değişebilir; aynı işi yapan en yakın adı seç.
+
+## Checks worth doing after a large change
+
+- https://search.google.com/test/rich-results and https://validator.schema.org on home, gallery, FAQ and one article.
+- PageSpeed Insights on home (mobile) and one article.
+- Ask ChatGPT, Gemini, Perplexity and Claude "What is Mosquito Simulator: Bite & Run?" and note date, model and answer
+  (rulebook OLC-04/05, ENT-10, BOT-06).
+- Wikidata item for the game, then add it to `developer_same_as`.
 
 ## Ideas for the next guide articles (one per 3 days at first, rulebook MIM-10)
 
-"Do mosquitoes prefer certain blood types?", "Why do mosquitoes buzz in your ear?", "How long do mosquitoes live?",
+"Why do mosquitoes buzz in your ear?", "How long do mosquitoes live?",
 "Mosquito vs gnat vs midge", "How the Asian tiger mosquito spread", "Night 13 (Exam Hall) walkthrough". Each must add
 something the top results lack (game data, sourced numbers) and link back to species/how-to-play.

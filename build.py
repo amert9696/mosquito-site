@@ -43,13 +43,14 @@ PAGES = {
     "gallery": "gallery/",
     "guide": "guide/",
     "guide-how-mosquitoes-find-you": "guide/how-mosquitoes-find-you/",
+    "guide-why-mosquitoes-bite-some-people-more": "guide/why-mosquitoes-bite-some-people-more/",
     "guide-why-mosquito-bites-itch": "guide/why-mosquito-bites-itch/",
     "guide-games-where-you-play-as-an-insect": "guide/games-where-you-play-as-an-insect/",
     "faq": "faq/",
     "press": "press/",
     "support": "support/",
 }
-ARTICLES = ["guide-how-mosquitoes-find-you", "guide-why-mosquito-bites-itch", "guide-games-where-you-play-as-an-insect"]
+ARTICLES = ["guide-how-mosquitoes-find-you", "guide-why-mosquitoes-bite-some-people-more", "guide-why-mosquito-bites-itch", "guide-games-where-you-play-as-an-insect"]
 NAV = ["how-to-play", "features", "modes", "species", "gallery", "guide", "faq", "support"]
 FOOT = {
     "footer_game": ["home", "play", "how-to-play", "features", "modes", "species", "gallery"],
@@ -59,7 +60,7 @@ FOOT = {
 # the picture at the head of an inner page; the sentence under it is the page's h1
 HEAD_ART = {"how-to-play": "scene-tent", "features": "scene-pool", "modes": "scene-rackets",
             "species": "scene-eye", "guide": "scene-bite", "guide-how-mosquitoes-find-you": "scene-eye",
-            "guide-why-mosquito-bites-itch": "scene-vein", "guide-games-where-you-play-as-an-insect": "scene-suit", "press": "scene-tent"}
+            "guide-why-mosquito-bites-itch": "scene-vein", "guide-why-mosquitoes-bite-some-people-more": "scene-window", "guide-games-where-you-play-as-an-insect": "scene-suit", "press": "scene-tent"}
 LEGAL = {"privacy": "privacy.html", "terms": "terms.html"}
 MONTHS = {
     "en": "January February March April May June July August September October November December".split(),
@@ -424,8 +425,9 @@ class Site:
 
     def game_node(self, lang, description):
         g = self.cfg["game"]
-        shots = [("landed-on-skin", "A mosquito landed on a sleeping man's skin"), ("metro-night19", "Night 19, Metro"),
-                 ("bedroom-night01", "Night 01, Sleeping Man"), ("online-1v3", "Online 1 vs 3 menu")]
+        # in-game pictures that the page shows too; design artwork never goes in here
+        shots = [("bedroom-night01", "Night 01, Sleeping Man"), ("results", "The results card after a night"),
+                 ("online-1v3", "Online 1 vs 3 menu"), ("landed-on-skin", "A mosquito landed on a sleeping man's skin")]
         return {
             "@type": ["VideoGame", "MobileApplication"], "@id": self.base + "#game", "name": g["name"],
             "alternateName": g["alternate_names"], "description": description, "url": self.base,
@@ -564,7 +566,7 @@ class Site:
                        "datePublished": meta["published"], "dateModified": meta["modified"],
                        "author": {"@id": b + "#publisher"}, "publisher": {"@id": b + "#publisher"},
                        "about": {"@id": b + "#game"}, "citation": cites,
-                       "image": imgs[0] if imgs else self.image_object("hero-orbit", "Mosquito Simulator: Bite & Run")}
+                       "image": imgs[0] if imgs else self.image_object(HEAD_ART.get(key, "hero-orbit"), meta["h1"])}
             graph.append(article)
         if page_type == "hub":
             webpage["@type"] = ["WebPage", "CollectionPage"]
@@ -603,7 +605,8 @@ class Site:
         if 'class="slides"' in doc or 'class="show"' in doc:
             doc = doc.replace("</head>", f'<script defer src="{self.asset(self.slides_name)}"></script>\n</head>')
         self.write(self.rel(lang, key) + ("index.html" if self.rel(lang, key).endswith("/") or self.rel(lang, key) == "" else ""), doc)
-        self.sitemap.append((key, lang, meta["modified"]))
+        seen = [k for k, _ in images] + ([HEAD_ART[key]] if key in HEAD_ART else [])
+        self.sitemap.append((key, lang, meta["modified"], list(dict.fromkeys(seen))))
 
     def build_legal(self, key):
         meta, raw = self.legal[key]
@@ -624,7 +627,7 @@ class Site:
         doc = (self.head(lang, key, meta, url, [], {"@context": "https://schema.org", "@graph": graph})
                + "\n<body>\n" + self.header(lang, key) + "\n" + main + "\n" + self.footer(lang) + "\n</body>\n</html>\n")
         self.write(LEGAL[key], doc)
-        self.sitemap.append((key, None, meta["modified"]))
+        self.sitemap.append((key, None, meta["modified"], []))
 
     def build_404(self):
         lang = "en"
@@ -687,14 +690,15 @@ class Site:
 
         # sitemap with hreflang alternates
         rows = ['<?xml version="1.0" encoding="UTF-8"?>',
-                '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">']
-        for key, lang, mod in self.sitemap:
+                '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">']
+        for key, lang, mod, pics in self.sitemap:
             if lang is None:
                 rows.append(f"<url><loc>{self.abs('en', key)}</loc><lastmod>{mod}</lastmod></url>")
                 continue
             alts = "".join(f'<xhtml:link rel="alternate" hreflang="{LANGS[c][0]}" href="{self.abs(c, key)}"/>' for c in LANGS if c in self.pages)
             alts += f'<xhtml:link rel="alternate" hreflang="x-default" href="{self.abs("en", key)}"/>'
-            rows.append(f"<url><loc>{self.abs(lang, key)}</loc><lastmod>{mod}</lastmod>{alts}</url>")
+            shots = "".join(f'<image:image><image:loc>{self.asset_abs("img/" + self.img[k]["variants"][-1]["stem"] + ".webp")}</image:loc></image:image>' for k in pics)
+            rows.append(f"<url><loc>{self.abs(lang, key)}</loc><lastmod>{mod}</lastmod>{alts}{shots}</url>")
         rows.append("</urlset>\n")
         self.write("sitemap.xml", "\n".join(rows))
 
@@ -719,13 +723,16 @@ class Site:
             "- Modes: Story, Daily Night, Game of the Week, Sleepless Night (endless), Online 1 vs 3 (one human vs three mosquitoes; bots fill empty seats).",
             "- 10 playable real mosquito species: Culex, Aedes aegypti, Anopheles, Asian tiger (Aedes albopictus), gallinipper (Psorophora ciliata), Culiseta, Wyeomyia, Deinocerites, Sabethes cyaneus, Toxorhynchites.",
             "- Game languages: English, Turkish, German, Spanish, French, Arabic. Age rating 9+. Download about 408 MB.",
+            "- New version in preparation: nine new looks (Vampire, Cyber, Ghost, Dragon, Ninja, Queen, Toxic, Galaxy, Skeleton). The update is free and progress is kept. It is not in the App Store yet.",
+            f"- Pictures of the species, looks, colours and wings: {self.abs('en', 'gallery')}",
             f"- App Store: {cfg['app_store_url']}",
             f"- Support: {b}support/ · Privacy: {b}privacy.html · Terms: {b}terms.html",
         ]
-        home_lede = strip_tags(re.search(r'<p class="lede">(.*?)</p>', en["home"][1], re.S).group(1))
+        # the one sentence that says what the game is, the same as under the facts table on the home page
+        what = strip_tags(re.search(r'<p class="small">(.*?in which you play as a mosquito\.)', en["home"][1], re.S).group(1))
         lines = ["# Mosquito Simulator: Bite & Run", "",
-                 f"> {home_lede}", "",
-                 "Game information, 28 December 2026:", *facts, "", "## Pages"]
+                 f"> {what} You bite sleeping people, dodge the slap and fly out of the window before dawn.", "",
+                 f"Game information, {fmt_date(cfg['site_updated'], 'en')}:", *facts, "", "## Pages"]
         for k in PAGES:
             lines.append(f"- [{en[k][0]['title']}]({self.abs('en', k)}): {en[k][0]['description']}")
         lines += ["", "## Other languages",
@@ -764,7 +771,7 @@ class Site:
 
         self.write("site.webmanifest", json.dumps({
             "name": "Mosquito Simulator: Bite & Run", "short_name": "Mosquito Sim", "start_url": p, "scope": p,
-            "display": "browser", "background_color": "#0b1226", "theme_color": "#0b1226",
+            "display": "browser", "background_color": "#0b0d13", "theme_color": "#0b0d13",
             "icons": [{"src": self.asset("img/icon-192.png"), "sizes": "192x192", "type": "image/png"},
                       {"src": self.asset("img/icon-512.png"), "sizes": "512x512", "type": "image/png"}]}, indent=1))
         if cfg.get("indexnow_key"):

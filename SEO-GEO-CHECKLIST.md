@@ -1,6 +1,11 @@
 # SEO + GEO rulebook checklist: mosquito-site
 
 Maps every rule in `~/Desktop/SEO-GEO-Kural-Kitapcigi.md` (v1.0, 26 Sep 2026) to this site. Built and checked on 24 November 2026.
+
+**Update 1 January 2027:** the site now runs on mosquitosim.com (Cloudflare), so the "needs a custom domain" notes below are done.
+It has 4 guide articles and a gallery, 108 pages in 7 languages, two small own scripts, IndexNow in use and an image
+sitemap (pictures inside `sitemap.xml`). Game `screenshot` data shows in-game pictures only; design artwork on the gallery is
+captioned as such. Search Console and Bing still have to be connected by the owner: steps in README.
 Status: **Done** (in the site), **Owner** (needs the owner after deploy, off-site or with accounts), **Partial**, **N/A** (does not fit a single-game landing site).
 
 ## TEK: technical SEO
