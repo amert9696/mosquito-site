@@ -72,7 +72,6 @@ OG_CARD = "share-rebuilt.jpg"
 TALL, WIDE = "(max-width: 999px)", "(min-width: 1000px)"
 
 GLOBE = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg>'
-PHONE = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M10.5 18.5h3"/></svg>'
 
 
 def esc(s):
@@ -211,6 +210,28 @@ class Site:
                 f'data-pause="{esc(ui["slider_pause"])}" data-play="{esc(ui["slider_play"])}"><div class="slide-box">{out}</div>'
                 f'<div class="slide-keys" hidden>{controls}</div></div>')
 
+    def art(self, key, alt):
+        """Full-bleed picture: wide crop, and its own upright crop for phones."""
+        src = ""
+        for k, media in ((key + "-tall", TALL), (key, WIDE)):
+            v = self.img[k]["variants"][-1]
+            for ext in ("avif", "webp"):
+                ss = ", ".join(f"{self.asset('img/' + x['stem'] + '.' + ext)} {x['w']}w" for x in self.img[k]["variants"])
+                src += f'<source media="{media}" type="image/{ext}" srcset="{ss}" sizes="100vw" width="{v["w"]}" height="{v["h"]}">'
+        v = self.img[key]["variants"][-1]
+        return (f'<picture>{src}<img src="{self.asset("img/" + v["stem"] + ".webp")}" width="{v["w"]}" height="{v["h"]}" '
+                f'alt="{esc(alt)}" loading="lazy" decoding="async"></picture>')
+
+    def show(self, lang, rows):
+        """The show case: one insect at a time, the next one already at the edge. Scrolls sideways without JavaScript."""
+        ui = self.ui[lang]
+        out = "".join(
+            f'<li>{self.picture(key, alt, "(min-width: 1000px) 80vw, 88vw")}<div><h3>{name}</h3><p>{line}</p></div></li>'
+            for key, alt, name, line in rows)
+        keys = "".join(f'<button type="button" class="{c}">{esc(ui["show_" + c])}</button>' for c in ("prev", "next"))
+        return (f'<div class="show"><ul class="rail" tabindex="0" role="list" aria-labelledby="gallery">{out}</ul>'
+                f'<div class="show-keys" hidden>{keys}</div></div>')
+
     def slide_preload(self, key):
         return "".join(
             '<link rel="preload" as="image" type="image/avif" media="{}" imagesrcset="{}" imagesizes="100vw" fetchpriority="high">\n'.format(
@@ -226,7 +247,7 @@ class Site:
 
     def cta(self, lang):
         ui = self.ui[lang]
-        return (f'<div class="cta"><a class="btn-store" href="{esc(self.cfg["app_store_url"])}" rel="noopener">{PHONE}'
+        return (f'<div class="cta"><a class="btn-store" href="{esc(self.cfg["app_store_url"])}" rel="noopener">'
                 f'<span>{esc(ui["cta"])}</span></a><p class="cta-note">{esc(ui["cta_note"])}</p></div>')
 
     # ---------- placeholders ----------
@@ -244,6 +265,31 @@ class Site:
             return self.slides(lang, rows)
 
         body = re.sub(r"\[\[slides\]\]\n(.*?)\n\[\[/slides\]\]", slides, body, flags=re.S)
+        def scene(m):
+            # [[scene id|where the words stand|alt]] words [[/scene]]: one picture from edge to edge, one sentence on it
+            key, cls, alt = m.group(1).split("|")
+            images.append((key, strip_tags(alt)))
+            words = m.group(2).strip()
+            inner = self.art(key, alt) + (f'<div class="say">{words}</div>' if words else "")
+            if "dive" in cls.split():
+                inner = f'<div class="stick">{inner}</div>'
+            return f'<section class="scene {cls}" id="{key[6:]}">{inner}</section>'
+        body = re.sub(r"\[\[scene ([^\]]+)\]\]\n(.*?)\[\[/scene\]\]", scene, body, flags=re.S)
+
+        def rooms(m):
+            out = ""
+            for line in m.group(1).strip().splitlines():
+                key, alt, name = line.split("|")
+                images.append((key, strip_tags(alt)))
+                out += f'<figure>{self.picture(key, alt, "(min-width: 1000px) 25vw, 62vw")}<figcaption>{esc(name)}</figcaption></figure>'
+            return f'<div class="rooms">{out}</div>'
+        body = re.sub(r"\[\[rooms\]\]\n(.*?)\n\[\[/rooms\]\]", rooms, body, flags=re.S)
+
+        def show(m):
+            rows = [line.split("|") for line in m.group(1).strip().splitlines()]
+            images.extend((key, strip_tags(alt)) for key, alt, _, _ in rows)
+            return self.show(lang, rows)
+        body = re.sub(r"\[\[show\]\]\n(.*?)\n\[\[/show\]\]", show, body, flags=re.S)
         body = re.sub(r"\[\[hero:([^\]]+)\]\]", lambda m: img(m, True), body)
         body = re.sub(r"\[\[img:([^\]]+)\]\]", img, body)
 
@@ -292,12 +338,10 @@ class Site:
         short = LANGS[lang][0].split("-")[0].upper()
         return f'''<a class="skip" href="#main">{esc(ui["skip"])}</a>
 <header class="site-header">
-<div class="wrap bar">
-<a class="brand" href="{self.href(lang, "home")}"><img src="{self.asset("img/favicon-32.png")}" srcset="{self.asset("img/icon-192.png")} 2x" width="36" height="36" alt=""><span lang="en">Mosquito Simulator<small>Bite &amp; Run</small></span></a>
-<details class="lang"><summary aria-label="{esc(ui["language"])}">{GLOBE}{short}</summary><ul>{"".join(langs)}</ul></details>
-<a class="btn-head" href="{esc(self.cfg["app_store_url"])}" rel="noopener">{esc(ui["cta_short"])}</a>
-</div>
-<nav class="nav wrap" aria-label="{esc(ui["menu"])}"><ul>{nav}</ul></nav>
+<a class="brand" href="{self.href(lang, "home")}" lang="en">Mosquito<span> Simulator</span></a>
+<nav class="nav" aria-label="{esc(ui["menu"])}"><ul>{nav}</ul></nav>
+<details class="lang"><summary aria-label="{esc(ui["language"])}">{short}</summary><ul>{"".join(langs)}</ul></details>
+<details class="menu"><summary>{esc(ui["menu"])}</summary><ul>{nav}</ul></details>
 </header>'''
 
     def footer(self, lang):
@@ -336,7 +380,7 @@ class Site:
 {alt_html}
 <meta name="robots" content="{robots}">
 <meta name="apple-itunes-app" content="app-id={self.cfg["app_store_id"]}">
-<meta name="theme-color" content="#0b1226">
+<meta name="theme-color" content="#0b0d13">
 <meta property="og:type" content="{og_type}">
 <meta property="og:site_name" content="Mosquito Simulator: Bite &amp; Run">
 <meta property="og:title" content="{esc(meta["title"])}">
@@ -352,8 +396,8 @@ class Site:
 <link rel="icon" href="{self.asset("img/favicon-32.png")}" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="{self.asset("img/apple-touch-icon.png")}">
 <link rel="manifest" href="{self.path}site.webmanifest">
-<link rel="preload" href="{self.asset("fonts/cinzel-var.woff2")}" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="{self.asset("fonts/barlow-regular.woff2")}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{self.asset("fonts/sofia-xcond.woff2")}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{self.asset("fonts/literata.woff2")}" as="font" type="font/woff2" crossorigin>
 {preload}<link rel="stylesheet" href="{self.asset(self.css_name)}">
 <script type="application/ld+json">{ld}</script>
 <!-- ANALYTICS SLOT: empty by default (no cookies, no tracking). Paste a privacy-friendly snippet into
@@ -422,13 +466,13 @@ class Site:
                       f'<time datetime="{meta["published"]}">{fmt_date(meta["published"], lang)}</time> · {esc(ui["updated"])} '
                       f'<time datetime="{meta["modified"]}">{fmt_date(meta["modified"], lang)}</time></p>')
 
-        if key in ("home", "how-to-play", "modes"):
+        if key in ("how-to-play", "modes"):
             link = f'<a class="play-link" href="{self.href(lang,"play")}">▶ {esc(ui["play_link"])}</a>'
             intro = intro.replace('<div class="cta">',link+'<div class="cta">',1) if '<div class="cta">' in intro else intro+link
         hero = re.search(r'<div class="slides".*?</button></div></div>', intro, re.S)
         if key == "home" and hero:
             intro_wo = intro.replace(hero.group(0), "")
-            head_html = f'{hero.group(0)}<div class="wrap hero-over"><div class="hero-text"><h1>{esc(meta["h1"])}</h1>{intro_wo}</div></div>'
+            head_html = f'{hero.group(0)}<div class="hero-text"><h1>{esc(meta["h1"])}</h1>{intro_wo}</div>'
         else:
             head_html = f'<div class="wrap"><h1>{esc(meta["h1"])}</h1>{intro}</div>'
 
@@ -451,6 +495,9 @@ class Site:
         main = (f'<main id="main" class="{"home" if key == "home" else page_type}">'
                 f'<div class="page-head">{head_html}</div>'
                 f'<div class="content{wide}"><div class="wrap">{rest}{extra}{crumbs}</div></div></main>')
+
+        if key == "home":
+            main = (f'<main id="main" class="home"><div class="hero">{head_html}</div>{rest}</main>')
 
         # hreflang cluster
         alternates = [(LANGS[c][0], self.abs(c, key)) for c in LANGS if c in self.pages]
@@ -531,7 +578,7 @@ class Site:
                + "\n<body>\n" + self.header(lang, key) + "\n" + main + "\n" + self.footer(lang) + "\n</body>\n</html>\n")
         if key == "play":
             doc = doc.replace("</head>", f'<script defer src="{self.asset(self.js_name)}"></script>\n</head>')
-        if 'class="slides"' in doc:
+        if 'class="slides"' in doc or 'class="show"' in doc:
             doc = doc.replace("</head>", f'<script defer src="{self.asset(self.slides_name)}"></script>\n</head>')
         self.write(self.rel(lang, key) + ("index.html" if self.rel(lang, key).endswith("/") or self.rel(lang, key) == "" else ""), doc)
         self.sitemap.append((key, lang, meta["modified"]))

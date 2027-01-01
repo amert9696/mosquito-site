@@ -478,13 +478,13 @@
   "src": "design_goldseam.jpg",
   "variants": [
    {
-    "w": 720,
-    "h": 517,
-    "stem": "special-goldseam-tall-720"
+    "w": 780,
+    "h": 1478,
+    "stem": "special-goldseam-tall-780"
    },
    {
     "w": 1080,
-    "h": 775,
+    "h": 2047,
     "stem": "special-goldseam-tall-1080"
    }
   ]
@@ -508,13 +508,13 @@
   "src": "design_lantern.jpg",
   "variants": [
    {
-    "w": 720,
-    "h": 517,
-    "stem": "special-lantern-tall-720"
+    "w": 780,
+    "h": 1478,
+    "stem": "special-lantern-tall-780"
    },
    {
     "w": 1080,
-    "h": 775,
+    "h": 2047,
     "stem": "special-lantern-tall-1080"
    }
   ]
@@ -538,14 +538,739 @@
   "src": "design_crystal.jpg",
   "variants": [
    {
-    "w": 720,
-    "h": 517,
-    "stem": "special-crystal-tall-720"
+    "w": 780,
+    "h": 1478,
+    "stem": "special-crystal-tall-780"
    },
    {
     "w": 1080,
-    "h": 776,
+    "h": 2047,
     "stem": "special-crystal-tall-1080"
+   }
+  ]
+ },
+ "scene-slap": {
+  "src": "film_slap.jpg",
+  "variants": [
+   {
+    "w": 1400,
+    "h": 647,
+    "stem": "scene-slap-1400"
+   }
+  ]
+ },
+ "scene-slap-tall": {
+  "src": "film_slap.jpg",
+  "variants": [
+   {
+    "w": 550,
+    "h": 647,
+    "stem": "scene-slap-tall-550"
+   }
+  ]
+ },
+ "scene-bite": {
+  "src": "bite_clean.jpg",
+  "variants": [
+   {
+    "w": 1280,
+    "h": 720,
+    "stem": "scene-bite-1280"
+   },
+   {
+    "w": 1920,
+    "h": 1080,
+    "stem": "scene-bite-1920"
+   },
+   {
+    "w": 2752,
+    "h": 1548,
+    "stem": "scene-bite-2752"
+   }
+  ]
+ },
+ "scene-bite-tall": {
+  "src": "bite_clean.jpg",
+  "variants": [
+   {
+    "w": 780,
+    "h": 1108,
+    "stem": "scene-bite-tall-780"
+   },
+   {
+    "w": 1170,
+    "h": 1663,
+    "stem": "scene-bite-tall-1170"
+   }
+  ]
+ },
+ "scene-eye": {
+  "src": "bite_clean.jpg",
+  "variants": [
+   {
+    "w": 1200,
+    "h": 675,
+    "stem": "scene-eye-1200"
+   }
+  ]
+ },
+ "scene-eye-tall": {
+  "src": "bite_clean.jpg",
+  "variants": [
+   {
+    "w": 570,
+    "h": 720,
+    "stem": "scene-eye-tall-570"
+   }
+  ]
+ },
+ "scene-vein": {
+  "src": "under_skin.png",
+  "variants": [
+   {
+    "w": 1280,
+    "h": 475,
+    "stem": "scene-vein-1280"
+   },
+   {
+    "w": 1920,
+    "h": 713,
+    "stem": "scene-vein-1920"
+   }
+  ]
+ },
+ "scene-vein-tall": {
+  "src": "under_skin.png",
+  "variants": [
+   {
+    "w": 780,
+    "h": 1038,
+    "stem": "scene-vein-tall-780"
+   }
+  ]
+ },
+ "scene-tent": {
+  "src": "tent.jpg",
+  "variants": [
+   {
+    "w": 1280,
+    "h": 720,
+    "stem": "scene-tent-1280"
+   },
+   {
+    "w": 1920,
+    "h": 1080,
+    "stem": "scene-tent-1920"
+   }
+  ]
+ },
+ "scene-tent-tall": {
+  "src": "tent.jpg",
+  "variants": [
+   {
+    "w": 780,
+    "h": 1066,
+    "stem": "scene-tent-tall-780"
+   },
+   {
+    "w": 1170,
+    "h": 1599,
+    "stem": "scene-tent-tall-1170"
+   }
+  ]
+ },
+ "scene-rackets": {
+  "src": "rack.jpg",
+  "variants": [
+   {
+    "w": 1280,
+    "h": 720,
+    "stem": "scene-rackets-1280"
+   },
+   {
+    "w": 1920,
+    "h": 1080,
+    "stem": "scene-rackets-1920"
+   }
+  ]
+ },
+ "scene-rackets-tall": {
+  "src": "rack.jpg",
+  "variants": [
+   {
+    "w": 780,
+    "h": 947,
+    "stem": "scene-rackets-tall-780"
+   },
+   {
+    "w": 1170,
+    "h": 1421,
+    "stem": "scene-rackets-tall-1170"
+   }
+  ]
+ },
+ "scene-suit": {
+  "src": "suit.jpg",
+  "variants": [
+   {
+    "w": 1280,
+    "h": 720,
+    "stem": "scene-suit-1280"
+   },
+   {
+    "w": 1920,
+    "h": 1080,
+    "stem": "scene-suit-1920"
+   }
+  ]
+ },
+ "scene-suit-tall": {
+  "src": "suit.jpg",
+  "variants": [
+   {
+    "w": 780,
+    "h": 1095,
+    "stem": "scene-suit-tall-780"
+   },
+   {
+    "w": 1170,
+    "h": 1643,
+    "stem": "scene-suit-tall-1170"
+   }
+  ]
+ },
+ "scene-pool": {
+  "src": "rooms.jpg",
+  "variants": [
+   {
+    "w": 1200,
+    "h": 676,
+    "stem": "scene-pool-1200"
+   },
+   {
+    "w": 1698,
+    "h": 956,
+    "stem": "scene-pool-1698"
+   }
+  ]
+ },
+ "scene-pool-tall": {
+  "src": "rooms.jpg",
+  "variants": [
+   {
+    "w": 780,
+    "h": 1090,
+    "stem": "scene-pool-tall-780"
+   }
+  ]
+ },
+ "room-metro": {
+  "src": "rooms.jpg",
+  "variants": [
+   {
+    "w": 672,
+    "h": 885,
+    "stem": "room-metro-672"
+   }
+  ]
+ },
+ "room-cinema": {
+  "src": "rooms.jpg",
+  "variants": [
+   {
+    "w": 672,
+    "h": 888,
+    "stem": "room-cinema-672"
+   }
+  ]
+ },
+ "room-gym": {
+  "src": "rooms.jpg",
+  "variants": [
+   {
+    "w": 672,
+    "h": 888,
+    "stem": "room-gym-672"
+   }
+  ]
+ },
+ "room-meeting": {
+  "src": "rooms.jpg",
+  "variants": [
+   {
+    "w": 672,
+    "h": 881,
+    "stem": "room-meeting-672"
+   }
+  ]
+ },
+ "show-culex": {
+  "src": "mosq_death_gold",
+  "variants": [
+   {
+    "w": 780,
+    "h": 487,
+    "stem": "show-culex-780"
+   },
+   {
+    "w": 1380,
+    "h": 862,
+    "stem": "show-culex-1380"
+   }
+  ]
+ },
+ "show-albopictus": {
+  "src": "mosquito_char_albopictus",
+  "variants": [
+   {
+    "w": 780,
+    "h": 487,
+    "stem": "show-albopictus-780"
+   },
+   {
+    "w": 1380,
+    "h": 862,
+    "stem": "show-albopictus-1380"
+   }
+  ]
+ },
+ "show-anopheles": {
+  "src": "mosquito_char_anopheles",
+  "variants": [
+   {
+    "w": 780,
+    "h": 487,
+    "stem": "show-anopheles-780"
+   },
+   {
+    "w": 1380,
+    "h": 862,
+    "stem": "show-anopheles-1380"
+   }
+  ]
+ },
+ "show-culiseta": {
+  "src": "mosquito_char_culiseta",
+  "variants": [
+   {
+    "w": 780,
+    "h": 487,
+    "stem": "show-culiseta-780"
+   },
+   {
+    "w": 1380,
+    "h": 862,
+    "stem": "show-culiseta-1380"
+   }
+  ]
+ },
+ "show-gallinipper": {
+  "src": "mosquito_char_gallinipper",
+  "variants": [
+   {
+    "w": 780,
+    "h": 487,
+    "stem": "show-gallinipper-780"
+   },
+   {
+    "w": 1380,
+    "h": 862,
+    "stem": "show-gallinipper-1380"
+   }
+  ]
+ },
+ "show-wyeomyia": {
+  "src": "mosquito_char_wyeomyia",
+  "variants": [
+   {
+    "w": 780,
+    "h": 487,
+    "stem": "show-wyeomyia-780"
+   },
+   {
+    "w": 1380,
+    "h": 862,
+    "stem": "show-wyeomyia-1380"
+   }
+  ]
+ },
+ "show-skin-jade": {
+  "src": "mosq_skin_jade",
+  "variants": [
+   {
+    "w": 780,
+    "h": 487,
+    "stem": "show-skin-jade-780"
+   },
+   {
+    "w": 1380,
+    "h": 862,
+    "stem": "show-skin-jade-1380"
+   }
+  ]
+ },
+ "show-skin-ghost": {
+  "src": "mosq_skin_ghost",
+  "variants": [
+   {
+    "w": 780,
+    "h": 487,
+    "stem": "show-skin-ghost-780"
+   },
+   {
+    "w": 1380,
+    "h": 862,
+    "stem": "show-skin-ghost-1380"
+   }
+  ]
+ },
+ "show-skin-ember": {
+  "src": "mosq_skin_ember",
+  "variants": [
+   {
+    "w": 780,
+    "h": 487,
+    "stem": "show-skin-ember-780"
+   },
+   {
+    "w": 1380,
+    "h": 862,
+    "stem": "show-skin-ember-1380"
+   }
+  ]
+ },
+ "show-skin-velvet": {
+  "src": "mosq_skin_velvet",
+  "variants": [
+   {
+    "w": 780,
+    "h": 487,
+    "stem": "show-skin-velvet-780"
+   },
+   {
+    "w": 1380,
+    "h": 862,
+    "stem": "show-skin-velvet-1380"
+   }
+  ]
+ },
+ "show-skin-firefly": {
+  "src": "mosq_skin_firefly",
+  "variants": [
+   {
+    "w": 780,
+    "h": 487,
+    "stem": "show-skin-firefly-780"
+   },
+   {
+    "w": 1380,
+    "h": 862,
+    "stem": "show-skin-firefly-1380"
+   }
+  ]
+ },
+ "show-look-vampire": {
+  "src": "mosq_look_vampire",
+  "variants": [
+   {
+    "w": 780,
+    "h": 487,
+    "stem": "show-look-vampire-780"
+   },
+   {
+    "w": 1380,
+    "h": 862,
+    "stem": "show-look-vampire-1380"
+   }
+  ]
+ },
+ "show-look-cyber": {
+  "src": "mosq_look_cyber",
+  "variants": [
+   {
+    "w": 780,
+    "h": 487,
+    "stem": "show-look-cyber-780"
+   },
+   {
+    "w": 1380,
+    "h": 862,
+    "stem": "show-look-cyber-1380"
+   }
+  ]
+ },
+ "show-look-ghost": {
+  "src": "mosq_look_ghost",
+  "variants": [
+   {
+    "w": 780,
+    "h": 487,
+    "stem": "show-look-ghost-780"
+   },
+   {
+    "w": 1380,
+    "h": 862,
+    "stem": "show-look-ghost-1380"
+   }
+  ]
+ },
+ "show-look-dragon": {
+  "src": "mosq_look_dragon",
+  "variants": [
+   {
+    "w": 780,
+    "h": 487,
+    "stem": "show-look-dragon-780"
+   },
+   {
+    "w": 1380,
+    "h": 862,
+    "stem": "show-look-dragon-1380"
+   }
+  ]
+ },
+ "show-look-ninja": {
+  "src": "mosq_look_ninja",
+  "variants": [
+   {
+    "w": 780,
+    "h": 487,
+    "stem": "show-look-ninja-780"
+   },
+   {
+    "w": 1380,
+    "h": 862,
+    "stem": "show-look-ninja-1380"
+   }
+  ]
+ },
+ "show-look-queen": {
+  "src": "mosq_look_queen",
+  "variants": [
+   {
+    "w": 780,
+    "h": 487,
+    "stem": "show-look-queen-780"
+   },
+   {
+    "w": 1380,
+    "h": 862,
+    "stem": "show-look-queen-1380"
+   }
+  ]
+ },
+ "show-look-toxic": {
+  "src": "mosq_look_toxic",
+  "variants": [
+   {
+    "w": 780,
+    "h": 487,
+    "stem": "show-look-toxic-780"
+   },
+   {
+    "w": 1380,
+    "h": 862,
+    "stem": "show-look-toxic-1380"
+   }
+  ]
+ },
+ "show-look-galaxy": {
+  "src": "mosq_look_galaxy",
+  "variants": [
+   {
+    "w": 780,
+    "h": 487,
+    "stem": "show-look-galaxy-780"
+   },
+   {
+    "w": 1380,
+    "h": 862,
+    "stem": "show-look-galaxy-1380"
+   }
+  ]
+ },
+ "show-look-skeleton": {
+  "src": "mosq_look_skeleton",
+  "variants": [
+   {
+    "w": 780,
+    "h": 487,
+    "stem": "show-look-skeleton-780"
+   },
+   {
+    "w": 1380,
+    "h": 862,
+    "stem": "show-look-skeleton-1380"
+   }
+  ]
+ },
+ "show-wings-crimson": {
+  "src": "mosq_wings_crimson",
+  "variants": [
+   {
+    "w": 780,
+    "h": 487,
+    "stem": "show-wings-crimson-780"
+   },
+   {
+    "w": 1380,
+    "h": 862,
+    "stem": "show-wings-crimson-1380"
+   }
+  ]
+ },
+ "show-wings-gilded": {
+  "src": "mosq_wings_gilded",
+  "variants": [
+   {
+    "w": 780,
+    "h": 487,
+    "stem": "show-wings-gilded-780"
+   },
+   {
+    "w": 1380,
+    "h": 862,
+    "stem": "show-wings-gilded-1380"
+   }
+  ]
+ },
+ "show-wings-frost": {
+  "src": "mosq_wings_frost",
+  "variants": [
+   {
+    "w": 780,
+    "h": 487,
+    "stem": "show-wings-frost-780"
+   },
+   {
+    "w": 1380,
+    "h": 862,
+    "stem": "show-wings-frost-1380"
+   }
+  ]
+ },
+ "show-wings-aurora": {
+  "src": "mosq_wings_aurora",
+  "variants": [
+   {
+    "w": 780,
+    "h": 487,
+    "stem": "show-wings-aurora-780"
+   },
+   {
+    "w": 1380,
+    "h": 862,
+    "stem": "show-wings-aurora-1380"
+   }
+  ]
+ },
+ "show-wings-neon": {
+  "src": "mosq_wings_neon",
+  "variants": [
+   {
+    "w": 780,
+    "h": 487,
+    "stem": "show-wings-neon-780"
+   },
+   {
+    "w": 1380,
+    "h": 862,
+    "stem": "show-wings-neon-1380"
+   }
+  ]
+ },
+ "show-wings-smoke": {
+  "src": "mosq_wings_smoke",
+  "variants": [
+   {
+    "w": 780,
+    "h": 487,
+    "stem": "show-wings-smoke-780"
+   },
+   {
+    "w": 1380,
+    "h": 862,
+    "stem": "show-wings-smoke-1380"
+   }
+  ]
+ },
+ "show-wings-bat": {
+  "src": "mosq_wings_bat",
+  "variants": [
+   {
+    "w": 780,
+    "h": 487,
+    "stem": "show-wings-bat-780"
+   },
+   {
+    "w": 1380,
+    "h": 862,
+    "stem": "show-wings-bat-1380"
+   }
+  ]
+ },
+ "show-wings-owl": {
+  "src": "mosq_wings_owl",
+  "variants": [
+   {
+    "w": 780,
+    "h": 487,
+    "stem": "show-wings-owl-780"
+   },
+   {
+    "w": 1380,
+    "h": 862,
+    "stem": "show-wings-owl-1380"
+   }
+  ]
+ },
+ "show-wings-night": {
+  "src": "mosq_wings_night",
+  "variants": [
+   {
+    "w": 780,
+    "h": 487,
+    "stem": "show-wings-night-780"
+   },
+   {
+    "w": 1380,
+    "h": 862,
+    "stem": "show-wings-night-1380"
+   }
+  ]
+ },
+ "show-wings-heartbeat": {
+  "src": "mosq_wings_heartbeat",
+  "variants": [
+   {
+    "w": 780,
+    "h": 487,
+    "stem": "show-wings-heartbeat-780"
+   },
+   {
+    "w": 1380,
+    "h": 862,
+    "stem": "show-wings-heartbeat-1380"
+   }
+  ]
+ },
+ "scene-window": {
+  "src": "attic.jpg",
+  "variants": [
+   {
+    "w": 1280,
+    "h": 592,
+    "stem": "scene-window-1280"
+   }
+  ]
+ },
+ "scene-window-tall": {
+  "src": "attic.jpg",
+  "variants": [
+   {
+    "w": 500,
+    "h": 592,
+    "stem": "scene-window-tall-500"
    }
   ]
  }

@@ -38,5 +38,7 @@
   "slider_next": "Sonraki görsel",
   "slider_pause": "Görselleri durdur",
   "slider_play": "Görselleri oynat",
-  "slider_artwork": "Tasarım görseli"
+  "slider_artwork": "Tasarım görseli",
+  "show_prev": "Önceki",
+  "show_next": "Sonraki"
 }
