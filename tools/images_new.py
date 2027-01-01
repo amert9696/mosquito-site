@@ -54,29 +54,6 @@ def hero_wide():
     return im
 
 
-# the three design pictures: id -> (left edge in the 2400x1260 wide picture, scale width, phone crop)
-SPECIALS = {
-    "special-goldseam": ("design_goldseam.jpg", 727, 1900, (470, 40, 2490, 1490)),
-    "special-lantern": ("design_lantern.jpg", 765, 1900, (420, 30, 2440, 1480)),
-    "special-crystal": ("design_crystal.jpg", 800, 2000, (400, 110, 2270, 1453)),
-}
-
-
-def special_wide(name, left, width):
-    """2400x1260: the insect right of the text; the dark room and the arm run on to the left as a soft mirror image."""
-    w, h = 2400, 1260
-    im = Image.open(SRC / name).convert("RGB")
-    im = im.resize((width, round(im.height * width / im.width)), Image.LANCZOS)
-    top = h - im.height
-    big = Image.new("RGB", (left + width, h))
-    big.paste(im, (left, top))
-    big.paste(ImageOps.mirror(im).crop((width - left, 0, width, im.height)), (0, top))
-    big.paste(ImageOps.flip(big.crop((0, top, left + width, 2 * top))), (0, 0))
-    soft = big.filter(ImageFilter.GaussianBlur(40))
-    keep = ImageChops.multiply(ramp(*big.size, left, left + 160), ramp(h, left + width, top, top + 120).transpose(Image.TRANSPOSE))
-    return Image.composite(big, soft, keep).crop((0, 0, w, h))
-
-
 def share_card():
     """1200x630 link preview. Give it a new file name when it changes (also OG_CARD in build.py): previews are cached by URL."""
     wide = hero_wide()
@@ -110,9 +87,6 @@ def add(manifest, key, img, widths, src, **q):
 def main():
     path = OUT / "manifest.json"
     manifest = json.loads(path.read_text())
-    for key, (name, left, width, box) in SPECIALS.items():
-        add(manifest, key, special_wide(name, left, width), (1280, 1920), name, quality_webp=78, quality_avif=56)
-        add(manifest, key + "-tall", Image.open(SRC / name).convert("RGB").crop(box), (720, 1080), name, quality_webp=78, quality_avif=56)
     for key, (name, box, widths) in CROPS.items():
         add(manifest, key, Image.open(SRC / name).convert("RGB").crop(box), widths, name)
     share_card()

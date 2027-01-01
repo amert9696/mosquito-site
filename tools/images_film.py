@@ -21,11 +21,11 @@ ONLY = set(sys.argv[2:])
 GROUND = (11, 13, 19)
 # id -> file, wide crop, upright crop; boxes leave the store captions out
 SCENES = {
-    "scene-slap": ("film_slap.jpg", (0, 0, 1400, 647), (640, 0, 1190, 647)),
+    "scene-slap": ("film_slap.jpg", (0, 0, 1400, 647), (350, 0, 1160, 647)),
     "scene-bite": ("bite_clean.jpg", (0, 0, 2752, 1548), (720, 0, 1860, 1620)),
     "scene-eye": ("bite_clean.jpg", (760, 740, 1960, 1415), (830, 720, 1400, 1440)),
     "scene-vein": ("under_skin.png", (0, 0, 2868, 1065), (1030, 0, 1830, 1065)),
-    "scene-window": ("attic.jpg", (0, 0, 1280, 592), (560, 0, 1060, 592)),
+    "scene-window": ("attic.jpg", (0, 0, 1280, 592), (470, 0, 1180, 592)),
     "scene-tent": ("tent.jpg", (0, 0, 2752, 1548), (860, 0, 2370, 2064)),
     "scene-rackets": ("rack.jpg", (0, 0, 2752, 1548), (1000, 0, 2700, 2064)),
     "scene-suit": ("suit.jpg", (0, 0, 2752, 1548), (860, 0, 2330, 2064)),
@@ -33,7 +33,7 @@ SCENES = {
 ROOMS = {"room-metro": (2, 1174, 676, 2062), "room-cinema": (694, 1174, 1366, 2062),
          "room-gym": (1386, 1174, 2058, 2062), "room-meeting": (1726, 2, 2600, 1148)}
 SHOW_BOX = (150, 130, 1530, 992)
-SHOW = ["mosq_death_gold:culex", "mosquito_char_albopictus", "mosquito_char_anopheles", "mosquito_char_culiseta",
+SHOW = ["menu_aegypti_new.jpg:aegypti", "mosq_death_gold:culex", "mosquito_char_albopictus", "mosquito_char_anopheles", "mosquito_char_culiseta",
         "mosquito_char_gallinipper", "mosquito_char_wyeomyia"] + [
     "mosq_" + n for n in ("skin_jade skin_ghost skin_ember skin_velvet skin_firefly look_vampire look_cyber look_ghost "
                           "look_dragon look_ninja look_queen look_toxic look_galaxy look_skeleton wings_crimson wings_gilded "
@@ -41,9 +41,10 @@ SHOW = ["mosq_death_gold:culex", "mosquito_char_albopictus", "mosquito_char_anop
 # upright hero: file, left edge of a 1180 px wide crop
 TALL = {"special-goldseam": ("design_goldseam.jpg", 520), "special-lantern": ("design_lantern.jpg", 1130),
         "special-crystal": ("design_crystal.jpg", 1010)}
-# wide hero: file, room added on the left, picture width, height of the arm's edge at the picture's left side (source px)
-WIDE = {"special-goldseam": ("design_goldseam.jpg", 727, 1900, 1040), "special-lantern": ("design_lantern.jpg", 765, 1900, 965),
-        "special-crystal": ("design_crystal.jpg", 800, 2000, 1165)}
+# wide hero: file, room added on the left, picture width, clean strip at the picture's left edge (source px, no leg, no
+# reflections), height of the arm's edge at the start and at the end of that strip (source px)
+WIDE = {"special-goldseam": ("design_goldseam.jpg", 727, 1900, 520, 1000, 1030), "special-lantern": ("design_lantern.jpg", 765, 1900, 400, 950, 965),
+        "special-crystal": ("design_crystal.jpg", 800, 2000, 440, 1165, 1120)}
 mf = OUT / "manifest.json"
 manifest = json.loads(mf.read_text())
 
@@ -87,25 +88,32 @@ def smooth(v, a, b):
     return t * t * (3 - 2 * t)
 
 
-def hero_wide(name, left, width, line):
-    """2400x1260, the insect right of the words. The arm runs on to the left as it is; the room behind it only as soft dark."""
+def hero_wide(name, left, width, strip, e0, e1):
+    """2400x1260, the insect right of the words. Only the bare skin beside the picture's edge is carried on to the left,
+    sheared along the arm, so nothing of the insect or its light can show up twice. The room behind it stays soft dark."""
     im = Image.open(SRC / name).convert("RGB")
-    im = im.resize((width, round(im.height * width / im.width)), Image.LANCZOS)
+    k = width / im.width
+    im = im.resize((width, round(im.height * k)), Image.LANCZOS)
     w, top = 2400, 1260 - im.height
-    big = Image.new("RGB", (left + width, 1260))
-    big.paste(im, (left, top))
-    big.paste(im.transpose(Image.FLIP_LEFT_RIGHT).crop((width - left, 0, width, im.height)), (0, top))
-    big.paste(big.crop((0, top, left + width, 2 * top)).transpose(Image.FLIP_TOP_BOTTOM), (0, 0))
-    sharp = np.asarray(big).astype(float)[:, :w]
-    soft = np.asarray(big.filter(ImageFilter.GaussianBlur(46))).astype(float)[:, :w]
-    yy, xx = np.mgrid[0:1260, 0:w].astype(float)
-    y0 = top + line * width / 2752
+    a = np.asarray(im).astype(np.float32)
+    c, y0, m = strip * k, top + e0 * k, (e1 - e0) / strip
+    yy, xx = np.mgrid[0:1260, 0:left + width].astype(np.float32)
+    d = left - xx                                     # distance to the picture's edge
+    sx = np.abs((d + c) % (2 * c) - c)                # there and back over the clean strip
+    fall = m * 260 * np.tanh(d / 260)                 # the arm keeps its slope, then levels out
+    shift = np.where(d > 0, -fall - m * sx, 0)
+    sy = np.abs(yy - top - shift)
+    sy = np.minimum(sy, 2 * (im.height - 1) - sy)
+    big = cv2.remap(a, np.where(d > 0, sx, xx - left).astype(np.float32), sy.astype(np.float32), cv2.INTER_CUBIC)[:, :w]
+    soft = cv2.GaussianBlur(big, (0, 0), 46)
+    yy, xx, d = yy[:, :w], xx[:, :w], d[:, :w]
     side = smooth(xx, left - 10, left + 190)          # 1 = the picture itself
     roof = smooth(yy, top, top + 120)
-    arm = smooth(yy, y0 - 70, y0 - 6)
-    keep = np.maximum(side * roof, (1 - side) * arm * smooth(xx, 90, 260))[..., None]
-    out = sharp * keep + soft * (1 - keep)
-    shade = 1 - .5 * (1 - smooth(xx, 0, left + 420))  # the light falls off towards the words
+    line = y0 - np.where(d > 0, m * 260 * np.tanh(d / 260), 0)
+    arm = smooth(yy, line - 90, line - 30)
+    keep = np.maximum(side * roof, (1 - side) * arm)[..., None]
+    out = big * keep + soft * (1 - keep)
+    shade = 1 - .62 * (1 - smooth(xx, 0, left + 420))  # the light falls off towards the words
     return Image.fromarray(np.clip(out * shade[..., None], 0, 255).astype(np.uint8))
 
 
@@ -148,10 +156,13 @@ for n in SHOW:
     f, _, k = n.partition(":")
     key = "show-" + (k or f.replace("mosquito_char_", "").replace("mosq_", "").replace("_", "-"))
     if want(key):
-        put(key, Image.open(SRC / "show" / (f + ".png")).convert("RGB").crop(SHOW_BOX), (780, 1380), src=f)
-for key, (f, left, width, line) in WIDE.items():
+        if f.endswith(".jpg"):
+            put(key, Image.open(SRC / "show" / f).convert("RGB").crop((130, 0, 1165, 647)), (780, 1035), src=f)
+        else:
+            put(key, Image.open(SRC / "show" / (f + ".png")).convert("RGB").crop(SHOW_BOX), (780, 1380), src=f)
+for key, (f, *how) in WIDE.items():
     if want(key):
-        put(key, hero_wide(f, left, width, line), (1280, 1920), webp=78, avif=54, src=f)
+        put(key, hero_wide(f, *how), (1280, 1920), webp=78, avif=54, src=f)
 for key, (f, x) in TALL.items():
     if want(key + "-tall"):
         put(key + "-tall", hero_tall(f, x), (780, 1080), src=f)

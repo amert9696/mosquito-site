@@ -40,6 +40,7 @@ PAGES = {
     "features": "features/",
     "modes": "modes/",
     "species": "species/",
+    "gallery": "gallery/",
     "guide": "guide/",
     "guide-how-mosquitoes-find-you": "guide/how-mosquitoes-find-you/",
     "guide-why-mosquito-bites-itch": "guide/why-mosquito-bites-itch/",
@@ -49,12 +50,16 @@ PAGES = {
     "support": "support/",
 }
 ARTICLES = ["guide-how-mosquitoes-find-you", "guide-why-mosquito-bites-itch", "guide-games-where-you-play-as-an-insect"]
-NAV = ["how-to-play", "features", "modes", "species", "guide", "faq", "support"]
+NAV = ["how-to-play", "features", "modes", "species", "gallery", "guide", "faq", "support"]
 FOOT = {
-    "footer_game": ["home", "play", "how-to-play", "features", "modes", "species"],
+    "footer_game": ["home", "play", "how-to-play", "features", "modes", "species", "gallery"],
     "footer_help": ["faq", "support", "privacy", "terms"],
     "footer_more": ["guide", *ARTICLES, "press"],
 }
+# the picture at the head of an inner page; the sentence under it is the page's h1
+HEAD_ART = {"gallery": "scene-bite", "how-to-play": "scene-tent", "features": "scene-pool", "modes": "scene-rackets",
+            "species": "scene-eye", "guide": "scene-bite", "guide-how-mosquitoes-find-you": "scene-eye",
+            "guide-why-mosquito-bites-itch": "scene-vein", "guide-games-where-you-play-as-an-insect": "scene-suit", "press": "scene-tent"}
 LEGAL = {"privacy": "privacy.html", "terms": "terms.html"}
 MONTHS = {
     "en": "January February March April May June July August September October November December".split(),
@@ -210,26 +215,29 @@ class Site:
                 f'data-pause="{esc(ui["slider_pause"])}" data-play="{esc(ui["slider_play"])}"><div class="slide-box">{out}</div>'
                 f'<div class="slide-keys" hidden>{controls}</div></div>')
 
-    def art(self, key, alt):
+    def art(self, key, alt, sizes="100vw", eager=False):
         """Full-bleed picture: wide crop, and its own upright crop for phones."""
         src = ""
         for k, media in ((key + "-tall", TALL), (key, WIDE)):
             v = self.img[k]["variants"][-1]
             for ext in ("avif", "webp"):
                 ss = ", ".join(f"{self.asset('img/' + x['stem'] + '.' + ext)} {x['w']}w" for x in self.img[k]["variants"])
-                src += f'<source media="{media}" type="image/{ext}" srcset="{ss}" sizes="100vw" width="{v["w"]}" height="{v["h"]}">'
+                src += f'<source media="{media}" type="image/{ext}" srcset="{ss}" sizes="{sizes if k == key else "100vw"}" width="{v["w"]}" height="{v["h"]}">'
         v = self.img[key]["variants"][-1]
         return (f'<picture>{src}<img src="{self.asset("img/" + v["stem"] + ".webp")}" width="{v["w"]}" height="{v["h"]}" '
-                f'alt="{esc(alt)}" loading="lazy" decoding="async"></picture>')
+                f'alt="{esc(alt)}" {"fetchpriority=" + chr(34) + "high" + chr(34) if eager else "loading=" + chr(34) + "lazy" + chr(34)} decoding="async"></picture>')
 
-    def show(self, lang, rows):
-        """The show case: one insect at a time, the next one already at the edge. Scrolls sideways without JavaScript."""
+    def show(self, lang, label, rows):
+        """The show case: one insect at a time, the next one already at the edge. Scrolls sideways without JavaScript.
+
+        A row is "image id|alt|name|line|state"; state says honestly where the insect is: now, soon or making."""
         ui = self.ui[lang]
         out = "".join(
-            f'<li>{self.picture(key, alt, "(min-width: 1000px) 80vw, 88vw")}<div><h3>{name}</h3><p>{line}</p></div></li>'
-            for key, alt, name, line in rows)
+            f'<li id="{key[5:]}">{self.picture(key, alt, "(min-width: 1000px) 80vw, 88vw")}'
+            f'<div><h3>{name}</h3><p>{line} <span>{esc(ui["show_" + state])}</span></p></div></li>'
+            for key, alt, name, line, state in rows)
         keys = "".join(f'<button type="button" class="{c}">{esc(ui["show_" + c])}</button>' for c in ("prev", "next"))
-        return (f'<div class="show"><ul class="rail" tabindex="0" role="list" aria-labelledby="gallery">{out}</ul>'
+        return (f'<div class="show"><ul class="rail" tabindex="0" role="list" aria-labelledby="{label}">{out}</ul>'
                 f'<div class="show-keys" hidden>{keys}</div></div>')
 
     def slide_preload(self, key):
@@ -270,10 +278,10 @@ class Site:
             key, cls, alt = m.group(1).split("|")
             images.append((key, strip_tags(alt)))
             words = m.group(2).strip()
-            inner = self.art(key, alt) + (f'<div class="say">{words}</div>' if words else "")
+            inner = self.art(key, alt, "66vw" if "aside" in cls.split() else "100vw") + (f'<div class="say">{words}</div>' if words else "")
             if "dive" in cls.split():
                 inner = f'<div class="stick">{inner}</div>'
-            return f'<section class="scene {cls}" id="{key[6:]}">{inner}</section>'
+            return f'<section class="scene {cls}" id="{key.split("-", 1)[1]}">{inner}</section>'
         body = re.sub(r"\[\[scene ([^\]]+)\]\]\n(.*?)\[\[/scene\]\]", scene, body, flags=re.S)
 
         def rooms(m):
@@ -286,10 +294,10 @@ class Site:
         body = re.sub(r"\[\[rooms\]\]\n(.*?)\n\[\[/rooms\]\]", rooms, body, flags=re.S)
 
         def show(m):
-            rows = [line.split("|") for line in m.group(1).strip().splitlines()]
-            images.extend((key, strip_tags(alt)) for key, alt, _, _ in rows)
-            return self.show(lang, rows)
-        body = re.sub(r"\[\[show\]\]\n(.*?)\n\[\[/show\]\]", show, body, flags=re.S)
+            rows = [line.split("|") for line in m.group(2).strip().splitlines()]
+            images.extend((key, strip_tags(alt)) for key, alt, *_ in rows)
+            return self.show(lang, m.group(1), rows)
+        body = re.sub(r"\[\[show ([a-z]+)\]\]\n(.*?)\n\[\[/show\]\]", show, body, flags=re.S)
         body = re.sub(r"\[\[hero:([^\]]+)\]\]", lambda m: img(m, True), body)
         body = re.sub(r"\[\[img:([^\]]+)\]\]", img, body)
 
@@ -369,6 +377,8 @@ class Site:
         og = self.asset_abs("img/" + OG_CARD)
         analytics = self.cfg.get("analytics_head_html", "")
         ld = json.dumps(jsonld, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+        fonts = "" if lang == "ja" else "".join(
+            f'<link rel="preload" href="{self.asset("fonts/" + n + ".woff2")}" as="font" type="font/woff2" crossorigin>\n' for n in ("sofia-xcond", "literata"))
         return f'''<!doctype html>
 <html lang="{html_lang}" dir="ltr">
 <head>
@@ -396,9 +406,7 @@ class Site:
 <link rel="icon" href="{self.asset("img/favicon-32.png")}" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="{self.asset("img/apple-touch-icon.png")}">
 <link rel="manifest" href="{self.path}site.webmanifest">
-<link rel="preload" href="{self.asset("fonts/sofia-xcond.woff2")}" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="{self.asset("fonts/literata.woff2")}" as="font" type="font/woff2" crossorigin>
-{preload}<link rel="stylesheet" href="{self.asset(self.css_name)}">
+{fonts}{preload}<link rel="stylesheet" href="{self.asset(self.css_name)}">
 <script type="application/ld+json">{ld}</script>
 <!-- ANALYTICS SLOT: empty by default (no cookies, no tracking). Paste a privacy-friendly snippet into
      site.config.json "analytics_head_html" (e.g. Cloudflare Web Analytics or Plausible) and rebuild. -->{analytics}
@@ -467,14 +475,15 @@ class Site:
                       f'<time datetime="{meta["modified"]}">{fmt_date(meta["modified"], lang)}</time></p>')
 
         if key in ("how-to-play", "modes"):
-            link = f'<a class="play-link" href="{self.href(lang,"play")}">▶ {esc(ui["play_link"])}</a>'
+            link = f'<a class="play-link" href="{self.href(lang,"play")}">{esc(ui["play_link"])}</a>'
             intro = intro.replace('<div class="cta">',link+'<div class="cta">',1) if '<div class="cta">' in intro else intro+link
         hero = re.search(r'<div class="slides".*?</button></div></div>', intro, re.S)
         if key == "home" and hero:
             intro_wo = intro.replace(hero.group(0), "")
             head_html = f'{hero.group(0)}<div class="hero-text"><h1>{esc(meta["h1"])}</h1>{intro_wo}</div>'
         else:
-            head_html = f'<div class="wrap"><h1>{esc(meta["h1"])}</h1>{intro}</div>'
+            art = f'<div class="page-art {HEAD_ART[key]}">{self.art(HEAD_ART[key], "", eager=True)}</div>' if key in HEAD_ART else ""
+            head_html = f'{art}<div class="wrap"><h1>{esc(meta["h1"])}</h1>{intro}</div>'
 
         extra = ""
         if page_type == "article":
@@ -498,6 +507,10 @@ class Site:
 
         if key == "home":
             main = (f'<main id="main" class="home"><div class="hero">{head_html}</div>{rest}</main>')
+
+        if key == "gallery":
+            main = (f'<main id="main" class="gallery"><div class="page-head">{head_html}</div>{rest}'
+                    f'<div class="wrap">{crumbs}</div></main>')
 
         # hreflang cluster
         alternates = [(LANGS[c][0], self.abs(c, key)) for c in LANGS if c in self.pages]
@@ -560,6 +573,10 @@ class Site:
                           "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": f"{url}#{sid}", "name": strip_tags(n)}
                                               for i, (sid, n) in enumerate(secs)]})
             webpage["mainEntity"] = {"@id": url + "#species"}
+        if key == "gallery":
+            webpage["@type"] = ["CollectionPage", "ImageGallery"]
+            webpage["associatedMedia"] = imgs
+            webpage.pop("image", None)
         if page_type == "press":
             webpage["@type"] = ["WebPage", "AboutPage"]
         graph.append(webpage)

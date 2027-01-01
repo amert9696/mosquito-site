@@ -38,5 +38,10 @@
   "slider_next": "Next picture",
   "slider_pause": "Pause the pictures",
   "slider_play": "Play the pictures",
-  "slider_artwork": "Design artwork"
+  "slider_artwork": "Design artwork",
+  "show_prev": "Previous",
+  "show_next": "Next",
+  "show_now": "In the game.",
+  "show_soon": "Comes with the new version.",
+  "show_making": "Still on the workbench."
 }

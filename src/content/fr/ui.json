@@ -4,7 +4,7 @@
   "menu": "Menu",
   "language": "Langue",
   "home": "Accueil",
-  "cta": "Télécharger gratuitement sur l'App Store",
+  "cta": "Gratuit sur l'App Store",
   "cta_short": "Jouer gratuitement",
   "cta_note": "Gratuit · iPhone · iOS 15 ou ultérieur · Android · Test fermé",
   "brand_tagline": "Deviens le moustique. Pique, esquive, fuis avant l'aube.",
@@ -38,5 +38,10 @@
   "slider_next": "Image suivante",
   "slider_pause": "Mettre les images en pause",
   "slider_play": "Relancer les images",
-  "slider_artwork": "Illustration"
+  "slider_artwork": "Illustration",
+  "show_prev": "Précédent",
+  "show_next": "Suivant",
+  "show_now": "Déjà dans le jeu.",
+  "show_soon": "Arrive avec la nouvelle version.",
+  "show_making": "Encore à l’atelier."
 }

@@ -38,5 +38,10 @@
   "slider_next": "Nächstes Bild",
   "slider_pause": "Bilder anhalten",
   "slider_play": "Bilder abspielen",
-  "slider_artwork": "Designbild"
+  "slider_artwork": "Designbild",
+  "show_prev": "Zurück",
+  "show_next": "Weiter",
+  "show_now": "Schon im Spiel.",
+  "show_soon": "Kommt mit der neuen Version.",
+  "show_making": "Noch in Arbeit."
 }

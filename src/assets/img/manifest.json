@@ -563,9 +563,9 @@
   "src": "film_slap.jpg",
   "variants": [
    {
-    "w": 550,
-    "h": 647,
-    "stem": "scene-slap-tall-550"
+    "w": 780,
+    "h": 623,
+    "stem": "scene-slap-tall-780"
    }
   ]
  },
@@ -1268,9 +1268,24 @@
   "src": "attic.jpg",
   "variants": [
    {
-    "w": 500,
+    "w": 710,
     "h": 592,
-    "stem": "scene-window-tall-500"
+    "stem": "scene-window-tall-710"
+   }
+  ]
+ },
+ "show-aegypti": {
+  "src": "menu_aegypti_new.jpg",
+  "variants": [
+   {
+    "w": 780,
+    "h": 488,
+    "stem": "show-aegypti-780"
+   },
+   {
+    "w": 1035,
+    "h": 647,
+    "stem": "show-aegypti-1035"
    }
   ]
  }

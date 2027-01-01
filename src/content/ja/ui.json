@@ -38,5 +38,10 @@
   "slider_next": "次の画像",
   "slider_pause": "画像を止める",
   "slider_play": "画像を動かす",
-  "slider_artwork": "デザイン画"
+  "slider_artwork": "デザイン画",
+  "show_prev": "前へ",
+  "show_next": "次へ",
+  "show_now": "現在のゲームに登場。",
+  "show_soon": "新バージョンで登場。",
+  "show_making": "まだ制作中です。"
 }

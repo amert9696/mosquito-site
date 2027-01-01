@@ -38,5 +38,10 @@
   "slider_next": "Próxima imagem",
   "slider_pause": "Pausar as imagens",
   "slider_play": "Retomar as imagens",
-  "slider_artwork": "Arte conceitual"
+  "slider_artwork": "Arte conceitual",
+  "show_prev": "Anterior",
+  "show_next": "Próximo",
+  "show_now": "Já está no jogo.",
+  "show_soon": "Chega com a nova versão.",
+  "show_making": "Ainda na oficina."
 }

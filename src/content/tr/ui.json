@@ -40,5 +40,8 @@
   "slider_play": "Görselleri oynat",
   "slider_artwork": "Tasarım görseli",
   "show_prev": "Önceki",
-  "show_next": "Sonraki"
+  "show_next": "Sonraki",
+  "show_now": "Oyunda var.",
+  "show_soon": "Yeni sürümle geliyor.",
+  "show_making": "Hâlâ üstünde çalışıyoruz."
 }
