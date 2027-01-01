@@ -478,5 +478,15 @@
     "stem": "new-meeting-800"
    }
   ]
+ },
+ "new-metro-wide": {
+  "src": "rooms.jpg",
+  "variants": [
+   {
+    "w": 640,
+    "h": 360,
+    "stem": "new-metro-wide-640"
+   }
+  ]
  }
 }

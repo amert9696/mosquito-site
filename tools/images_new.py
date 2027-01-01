@@ -10,9 +10,9 @@ import json
 import sys
 from pathlib import Path
 
-from PIL import Image, ImageChops, ImageDraw, ImageEnhance, ImageFilter
+from PIL import Image, ImageChops, ImageDraw, ImageEnhance, ImageFilter, ImageFont
 
-from images import OUT, encode
+from images import FONTS, OUT, encode
 
 SRC = Path(sys.argv[1])
 # id -> (file, crop box without the picture's caption, widths)
@@ -23,6 +23,7 @@ CROPS = {
     "new-exterminator": ("suit.jpg", (0, 0, 2752, 1548), (640, 1280)),
     "new-pool": ("rooms.jpg", (786, 0, 1700, 1142), (480, 800)),
     "new-metro": ("rooms.jpg", (0, 1176, 672, 2016), (480, 672)),
+    "new-metro-wide": ("rooms.jpg", (0, 1340, 672, 1718), (640,)),
     "new-meeting": ("rooms.jpg", (1726, 0, 2640, 1142), (480, 800)),
 }
 NIGHT = (11, 18, 38)
@@ -63,6 +64,26 @@ def hero_tall():
     return Image.composite(Image.new("RGB", im.size, NIGHT), im, fade)
 
 
+def share_card():
+    """1200x630 link preview. Give it a new file name when it changes (also OG_CARD in build.py): previews are cached by URL."""
+    wide = hero_wide()
+    im = wide.resize((1200, round(wide.height * 1200 / wide.width)), Image.LANCZOS)
+    card = Image.new("RGB", (1200, 630), NIGHT)
+    card.paste(im.resize((1375, 630), Image.LANCZOS).crop((135, 0, 1335, 630)), (0, 0))
+    shade = ImageChops.invert(ramp(1200, 630, 120, 640)).point(lambda v: round(v * .8))
+    card = Image.composite(Image.new("RGB", card.size, NIGHT), card, shade)
+    d = ImageDraw.Draw(card)
+
+    def font(size):
+        f = ImageFont.truetype(str(FONTS / "cinzel.ttf"), size)
+        f.set_variation_by_axes([700])
+        return f
+    d.text((64, 198), "MOSQUITO", font=font(76), fill=(245, 240, 228))
+    d.text((66, 318), "Rebuilt from scratch.", font=font(38), fill=(226, 189, 110))
+    d.text((66, 372), "Coming soon.", font=font(38), fill=(226, 189, 110))
+    card.save(OUT / "share-rebuilt.jpg", quality=88, optimize=True, progressive=True)
+
+
 def add(manifest, key, img, widths, src, **q):
     entry = {"src": src, "variants": []}
     for w in widths:
@@ -80,6 +101,7 @@ def main():
     add(manifest, "new-hero-tall", hero_tall(), (720, 1080), "gold_bg.jpg", quality_webp=80, quality_avif=58)
     for key, (name, box, widths) in CROPS.items():
         add(manifest, key, Image.open(SRC / name).convert("RGB").crop(box), widths, name)
+    share_card()
     path.write_text(json.dumps(manifest, indent=1))
 
 

@@ -65,6 +65,9 @@ MONTHS = {
     "fr": "janvier février mars avril mai juin juillet août septembre octobre novembre décembre".split(),
 }
 
+# link preview; og-card.jpg stays published for links that were shared before
+OG_CARD = "share-rebuilt.jpg"
+
 # the home hero shows a closer picture on phones
 TALL, WIDE = "(max-width: 999px)", "(min-width: 1000px)"
 
@@ -299,7 +302,7 @@ class Site:
         alt_html = "".join(f'<link rel="alternate" hreflang="{h}" href="{u}">' for h, u in alternates)
         og_alt = "".join(f'<meta property="og:locale:alternate" content="{LANGS[c][1]}">' for c in LANGS if c != lang and c in self.ui and alternates)
         robots = "noindex, follow" if noindex else "index, follow, max-image-preview:large, max-snippet:-1"
-        og = self.asset_abs("img/og-card.jpg")
+        og = self.asset_abs("img/" + OG_CARD)
         analytics = self.cfg.get("analytics_head_html", "")
         ld = json.dumps(jsonld, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
         return f'''<!doctype html>
@@ -323,7 +326,7 @@ class Site:
 <meta property="og:image" content="{og}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Mosquito Simulator: Bite &amp; Run with in-game screenshots">
+<meta property="og:image:alt" content="A black and gold mosquito beside the words MOSQUITO. Rebuilt from scratch. Coming soon.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="{self.asset("img/favicon.ico")}" sizes="48x48">
 <link rel="icon" href="{self.asset("img/favicon-32.png")}" type="image/png" sizes="32x32">
