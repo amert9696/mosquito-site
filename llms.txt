@@ -2,8 +2,8 @@
 
 > Mosquito Simulator: Bite & Run is a free iPhone game in which you play as a mosquito. You bite sleeping people, dodge the slap and fly out of the window before dawn.
 
-Game information, 1 January 2027:
-- Platform: iPhone, iOS 15.0 or later. Android: limited to Google Play closed testing.
+Game information, 2 January 2027:
+- Platform: iPhone, iOS 15.0 or later. Android: closed test now, coming soon to Google Play.
 - Price: free download with optional in-app purchases. See the App Store for local prices.
 - Released: 2026-11-09. Current iOS version: 1.1.1. Developer and publisher: Ali Mert Güleç (independent).
 - Story: 20 nights in 4 chapters (June–September) with 2 boss nights (Racket Uncle, Pest Control).

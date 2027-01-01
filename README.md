@@ -130,6 +130,26 @@ Bu adımlar hesap ister, o yüzden site tarafından yapılamaz. İki ayrı yer v
 
 Menü adları zamanla değişebilir; aynı işi yapan en yakın adı seç.
 
+## When Google Play is live
+
+Until that day the site only says "Coming soon to Google Play" as plain text. On the day the app can really be downloaded:
+
+1. **Button:** put the real address (`https://play.google.com/store/apps/details?id=...`) into `site.config.json` as
+   `play_store_url` and change `Site.cta()` in `build.py`: the `play-soon` line becomes a second link. Open the address
+   signed out first. This one part is used on every page that has the App Store button.
+2. **Badge:** from then on Google's official "Get it on Google Play" badge may be used. Download it per language from the
+   Google Play partner marketing site, keep it in `src/assets/img` (the CSP allows no outside pictures), follow its size and
+   clear-space rules. Show it only together with an equal App Store button.
+3. **Structured data:** in `game_node()` add Android to `operatingSystem` and `gamePlatform`, the Google Play address to
+   `sameAs`, `installUrl` and the offer. Not one day earlier. Add `google-play-app` to the head only if wanted.
+4. **Texts in seven languages:** `play_soon` in `ui.json`; Android row in `home.html` and `press.html`; the Android answer in
+   `faq.html` (it stands in the first paragraph too) and `support.html`; App Store wording in the footer (`foot-note`);
+   refund, cancel and restore answers need the Google Play way as well; sentences that say "iPhone game" (definition
+   sentence, titles, descriptions).
+5. **llms.txt:** the platform line in `text_files()`.
+6. **Privacy and terms:** read the Android parts again and compare them with the version that is live.
+7. Set `modified` and `site_updated`, run the checks, deploy, `python3 tools/indexnow.py`.
+
 ## Checks worth doing after a large change
 
 - https://search.google.com/test/rich-results and https://validator.schema.org on home, gallery, FAQ and one article.

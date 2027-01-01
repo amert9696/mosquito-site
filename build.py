@@ -257,7 +257,7 @@ class Site:
     def cta(self, lang):
         ui = self.ui[lang]
         return (f'<div class="cta"><a class="btn-store" href="{esc(self.cfg["app_store_url"])}" rel="noopener">'
-                f'<span>{esc(ui["cta"])}</span></a><p class="cta-note">{esc(ui["cta_note"])}</p></div>')
+                f'<span>{esc(ui["cta"])}</span></a><p class="play-soon">{esc(ui["play_soon"])}</p></div>')
 
     # ---------- placeholders ----------
     def expand(self, lang, body, images):
@@ -716,7 +716,7 @@ class Site:
         en = self.pages["en"]
         g = cfg["game"]
         facts = [
-            f"- Platform: iPhone, {g['min_os']}. Android: limited to Google Play closed testing.",
+            f"- Platform: iPhone, {g['min_os']}. Android: closed test now, coming soon to Google Play.",
             f"- Price: free download with optional in-app purchases. See the App Store for local prices.",
             f"- Released: {g['release_date']}. Current iOS version: {g['version']}. Developer and publisher: {cfg['developer_name']} (independent).",
             "- Story: 20 nights in 4 chapters (June–September) with 2 boss nights (Racket Uncle, Pest Control).",
